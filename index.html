@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>สต็อก · ตั้งเลี่ยงกวง เฟอร์นิเจอร์</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #f4f5f5;
+  --panel: #fff;
+  --ink: #1c2322;
+  --muted: #5d6765;
+  --line: #dde1e0;
+  --line-strong: #aeb6b4;
+  --accent: #1d5b4f;
+  --accent-soft: #e8f0ee;
+  --bad: #ae2a1f;
+  --radius: 8px;
+  --nav-h: 60px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 "Sarabun", "Noto Sans Thai", "Noto Sans Thai Looped", "Leelawadee UI", "Thonburi", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1 { font-size: 22px; line-height: 1.4; font-weight: 700; }
+h2 { font-size: 16px; line-height: 1.5; font-weight: 600; }
+h3 { font-size: 14px; font-weight: 600; margin-top: 20px; }
+small { font-size: 14px; color: var(--muted); font-weight: 400; }
+b { font-weight: 600; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#main:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* โครงหน้า */
+.top {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.shop { font-size: 14px; font-weight: 600; color: var(--accent); line-height: 1.4; }
+.context {
+  display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 2px 8px 2px 12px; text-align: left; flex: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.context span { display: grid; line-height: 1.35; font-size: 15px; }
+.context small { font-size: 13px; }
+#main { padding: 16px 16px calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px); }
+.nav {
+  position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line);
+}
+.nav a {
+  display: grid; justify-items: center; align-content: center; gap: 1px; height: var(--nav-h);
+  color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.5;
+}
+.nav a[aria-current] { color: var(--accent); font-weight: 600; }
+.nav a:focus-visible { outline-offset: -3px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; min-height: 52px; }
+.page-head p { color: var(--muted); font-size: 15px; min-height: 23px; }
+
+/* ปุ่มและช่องกรอก */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; flex: none;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); font-weight: 600; font-size: 15px;
+}
+.btn .icon { width: 18px; height: 18px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 16px; min-height: 48px; }
+.btn.block { width: 100%; }
+.btn.small { min-height: 44px; padding: 6px 10px; font-weight: 400; border-color: var(--line); }
+.btn.danger { color: var(--bad); border-color: var(--line-strong); }
+.btn.danger.solid { background: var(--bad); border-color: var(--bad); color: #fff; }
+.link { min-height: 44px; padding: 0 0 0 8px; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px -6px 0; border: 0; background: none; }
+input:not([type=radio]):not([type=checkbox]), select {
+  width: 100%; min-width: 0; height: 48px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+select {
+  appearance: none; padding-right: 32px; text-overflow: ellipsis;
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6765' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center / 20px;
+}
+select:disabled { background-color: var(--bg); color: var(--muted); border-color: var(--line); opacity: 1; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input[aria-invalid], select[aria-invalid] { border-color: var(--bad) !important; }
+.field { display: block; }
+.field > span, .field > label, legend { display: block; margin-bottom: 4px; padding: 0; font-size: 15px; font-weight: 600; }
+.error { color: var(--bad); font-size: 15px; }
+.error:empty { display: none; }
+.hint, .sub { color: var(--muted); font-size: 15px; }
+.sub b { color: var(--ink); }
+
+form { display: grid; gap: 16px; }
+form > .error { margin-top: -10px; }
+form fieldset .error, .field .error { margin-top: 6px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.form { padding: 16px; max-width: 560px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.other-reason { margin-top: 12px; }
+
+.choices { display: grid; gap: 8px; }
+.choices.two { grid-template-columns: 1fr 1fr; }
+.choices.three { grid-template-columns: repeat(3, 1fr); }
+.choice { position: relative; display: block; }
+.choice input, .segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice span {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 12px;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+.people .choice span { justify-content: space-between; }
+.choice input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); font-weight: 600; }
+.choice input:focus-visible + span, .segment input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.segment { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel); }
+.segment label { position: relative; }
+.segment label + label { border-left: 1px solid var(--line); }
+.segment span { display: grid; place-items: center; min-height: 46px; border-radius: 7px; font-size: 15px; }
+.segment input:checked + span { background: var(--accent); color: #fff; font-weight: 600; }
+.tabs { max-width: 480px; margin-bottom: 16px; }
+
+.checks { display: grid; }
+.checks label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.checks input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
+
+.stepper { display: grid; grid-template-columns: 52px 1fr 52px; gap: 8px; }
+.stepper button { display: grid; place-items: center; height: 48px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.stepper input { text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.balance { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-radius: var(--radius); }
+.balance div { padding: 8px 12px; }
+.balance dt, .branch-stock dt { color: var(--muted); font-size: 14px; }
+.balance dd, .branch-stock dd { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.balance dd.bad { color: var(--bad); }
+
+/* เริ่มใช้ */
+.start { max-width: 440px; margin: 0 auto; padding: 40px 20px; }
+.start h1 { margin-top: -14px; margin-bottom: 8px; font-size: 26px; }
+
+/* สต็อก */
+.filters { display: grid; gap: 10px; margin-bottom: 16px; }
+.search { position: relative; display: block; }
+.search .icon { position: absolute; left: 12px; top: 13px; color: var(--muted); }
+.search input { padding-left: 42px !important; }
+.selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.selects span { display: block; font-size: 14px; color: var(--muted); }
+.selects select { padding-left: 10px; padding-right: 26px; background-position: right 4px center; font-size: 16px; }
+.groups { display: grid; gap: 12px; align-items: start; }
+.group { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.group-head { display: flex; align-items: center; gap: 10px; padding: 8px 14px; min-height: 60px; }
+.group-head > .icon { color: var(--muted); }
+.group-head > div { flex: 1; min-width: 0; }
+.group-head h2 { overflow-wrap: anywhere; }
+.group-head p { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px;
+  background: none; border: 0; border-top: 1px solid var(--line); text-align: left;
+}
+.vname { min-width: 0; overflow-wrap: anywhere; }
+.vname small { margin-left: 10px; font-size: 15px; }
+.qty { flex: none; color: var(--muted); font-size: 14px; }
+.qty b { color: var(--ink); font-size: 19px; font-variant-numeric: tabular-nums; margin-right: 2px; }
+.qty.zero b { color: var(--muted); font-weight: 400; }
+.empty { padding: 36px 16px; text-align: center; color: var(--muted); }
+.empty .btn { margin-top: 12px; color: var(--ink); }
+
+/* สรุป */
+.summary { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.summary th, .summary td { padding: 8px 4px; text-align: right; font-weight: 400; }
+.summary th:first-child { width: 38%; padding-left: 12px; text-align: left; overflow-wrap: anywhere; }
+.summary td:last-child, .summary thead th:last-child { padding-right: 12px; }
+.summary thead th { position: sticky; top: 61px; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line-strong); font-size: 13px; color: var(--muted); }
+.summary thead th:first-child { border-top-left-radius: var(--radius); }
+.summary thead th:last-child { border-top-right-radius: var(--radius); }
+.summary td { font-size: 17px; font-variant-numeric: tabular-nums; }
+.summary td.zero { color: var(--muted); }
+.summary .sum { font-weight: 700; }
+.summary small { display: block; line-height: 1.4; }
+.summary tbody th { font-size: 15px; line-height: 1.45; }
+.summary .grand th, .summary .grand td { background: var(--accent-soft); font-weight: 600; }
+.summary .prow th { padding: 0 12px; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 600; }
+.summary .prow div { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 8px; }
+.summary tbody tr + tr:not(:nth-child(2)) > * { border-top: 1px solid var(--line); }
+
+/* ประวัติ */
+.day h2 { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
+.day { margin-bottom: 18px; }
+.day > ul { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.move { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+.move + .move { border-top: 1px solid var(--line); }
+.move-main { min-width: 0; overflow-wrap: anywhere; }
+.move-title { font-weight: 600; }
+.meta { font-size: 14px; color: var(--muted); }
+.move-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.delta { display: flex; align-items: baseline; gap: 8px; }
+.delta b { font-size: 19px; font-variant-numeric: tabular-nums; }
+.in b, b.in { color: var(--accent); }
+.edits { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--line-strong); font-size: 14px; color: var(--muted); }
+.edits li + li { margin-top: 4px; }
+
+/* กล่องโต้ตอบ */
+dialog {
+  width: 100%; max-width: 100%; max-height: 90vh; max-height: 90dvh; margin: auto 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); overflow: auto;
+  border: 0; border-radius: 12px 12px 0 0; background: var(--panel); color: var(--ink);
+}
+dialog::backdrop { background: rgb(20 28 26 / .45); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.dlg-head h2 { font-size: 19px; overflow-wrap: anywhere; min-width: 0; }
+.dlg-foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 10px; color: var(--muted); font-size: 15px; }
+dialog .sub + form { margin-top: 14px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.branch-stock { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+.branch-stock div { padding: 8px 12px; }
+.branch-stock div + div { border-left: 1px solid var(--line); }
+.branch-stock .here { background: var(--accent-soft); }
+.recent li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+
+#toast {
+  position: fixed; z-index: 10; left: 16px; right: 16px; top: 68px; max-width: 480px; pointer-events: none; margin: 0 auto;
+  padding: 12px 16px; border-radius: var(--radius); background: var(--ink); color: #fff; font-size: 15px; opacity: 0; visibility: hidden;
+}
+#toast.show { opacity: 1; visibility: visible; }
+
+@media (hover: hover) {
+  .row:hover, .btn:not(.primary):not(.solid):hover, .context:hover, .stepper button:hover { background: var(--bg); }
+  .link:hover { text-decoration: underline; }
+}
+
+@media (min-width: 600px) {
+  dialog { width: 460px; margin: auto; border-radius: 12px; padding: 20px; }
+}
+
+@media (min-width: 900px) {
+  .layout { display: grid; grid-template-columns: 232px minmax(0, 1040px); grid-template-rows: auto 1fr; min-height: 100vh; max-width: 1336px; margin: 0 auto; }
+  .top { position: static; flex-direction: column; align-items: stretch; padding: 28px 16px 16px; border: 0; background: none; }
+  .context { justify-content: space-between; }
+  .nav { position: static; grid-column: 1; grid-row: 2; display: block; padding: 0 16px; border: 0; background: none; }
+  .nav a { display: flex; align-items: center; justify-content: flex-start; gap: 10px; height: 46px; padding: 0 12px; border-radius: var(--radius); font-size: 16px; }
+  .nav a[aria-current] { background: var(--accent-soft); }
+  #main { grid-column: 2; grid-row: 1 / 3; padding: 28px 32px 48px; }
+  h1 { font-size: 26px; }
+  .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; }
+  .groups { grid-template-columns: 1fr 1fr; }
+  .summary thead th { top: 0; font-size: 15px; }
+  .summary th, .summary td { padding: 9px 16px; }
+  .summary th:first-child { width: 44%; padding-left: 16px; }
+  .summary tbody small { display: inline; margin-left: 10px; font-size: 15px; }
+  .summary td:last-child, .summary thead th:last-child { padding-right: 20px; }
+  .start { padding-top: 88px; }
+  #toast { top: auto; bottom: 24px; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>ต้องเปิดใช้ JavaScript จึงจะใช้งานได้</noscript>
+<script>
+/* ข้อมูลตัวอย่างทั้งหมด (สมมติขึ้น ไม่ใช่ข้อมูลจริงของร้าน)
+   fixture id: TLK-SAMPLE-01
+   variant ที่ใช้ทดสอบ AC-3: v-desk-oak-120 (โต๊ะทำงานไม้ยางพารา / สีโอ๊ค / 120 × 60 ซม.) สาขา 1 เริ่มที่ 5 ชิ้น */
+(function () {
+  'use strict';
+
+  var branches = [
+    { id: 'b1', name: 'สาขา 1' },
+    { id: 'b2', name: 'สาขา 2' },
+    { id: 'b3', name: 'สาขา 3' }
+  ];
+
+  var employees = [
+    { id: 'e1', name: 'มานี', role: 'manager' },
+    { id: 'e2', name: 'ปิติ', role: 'staff' },
+    { id: 'e3', name: 'ชูใจ', role: 'staff' }
+  ];
+
+  var categories = ['โต๊ะ', 'ตู้', 'โซฟา', 'เตียง', 'เก้าอี้', 'อื่นๆ'];
+
+  // [variant id, สี, ขนาด, [ยอดยกมา สาขา 1, 2, 3]]  null = สาขานั้นไม่มีสินค้านี้
+  var catalog = [
+    { id: 'p-desk', name: 'โต๊ะทำงานไม้ยางพารา', category: 'โต๊ะ', variants: [
+      ['v-desk-oak-120', 'สีโอ๊ค', '120 × 60 ซม.', [5, 3, 2]],
+      ['v-desk-oak-150', 'สีโอ๊ค', '150 × 75 ซม.', [2, 4, 1]],
+      ['v-desk-wal-120', 'สีวอลนัท', '120 × 60 ซม.', [4, 2, 3]]
+    ] },
+    { id: 'p-dining', name: 'โต๊ะอาหารหน้าหินอ่อน', category: 'โต๊ะ', variants: [
+      ['v-dining-wht-4', 'สีขาว', '4 ที่นั่ง', [3, 2, null]],
+      ['v-dining-wht-6', 'สีขาว', '6 ที่นั่ง', [1, 2, null]],
+      ['v-dining-blk-6', 'สีดำ', '6 ที่นั่ง', [2, 1, null]]
+    ] },
+    { id: 'p-wardrobe', name: 'ตู้เสื้อผ้าบานเลื่อน', category: 'ตู้', variants: [
+      ['v-wardrobe-wht-120', 'สีขาว', 'กว้าง 120 ซม.', [4, 3, 5]],
+      ['v-wardrobe-wht-160', 'สีขาว', 'กว้าง 160 ซม.', [2, 2, 3]],
+      ['v-wardrobe-oak-160', 'สีโอ๊ค', 'กว้าง 160 ซม.', [3, 1, 2]]
+    ] },
+    { id: 'p-tvstand', name: 'ตู้วางทีวี', category: 'ตู้', variants: [
+      ['v-tv-wal-150', 'สีวอลนัท', 'กว้าง 150 ซม.', [6, null, 4]],
+      ['v-tv-wal-180', 'สีวอลนัท', 'กว้าง 180 ซม.', [3, null, 2]]
+    ] },
+    { id: 'p-sofa', name: 'โซฟาผ้า', category: 'โซฟา', variants: [
+      ['v-sofa-gry-2', 'สีเทา', '2 ที่นั่ง', [3, 4, 2]],
+      ['v-sofa-gry-3', 'สีเทา', '3 ที่นั่ง', [2, 4, 1]],
+      ['v-sofa-crm-3', 'สีครีม', '3 ที่นั่ง', [2, 1, 2]]
+    ] },
+    { id: 'p-sofal', name: 'โซฟาเข้ามุมหนังเทียม', category: 'โซฟา', variants: [
+      ['v-sofal-blk', 'สีดำ', 'รูปตัว L 260 ซม.', [null, 2, 1]],
+      ['v-sofal-brn', 'สีน้ำตาล', 'รูปตัว L 260 ซม.', [null, 1, 2]]
+    ] },
+    { id: 'p-bed', name: 'เตียงนอนหัวเบาะ', category: 'เตียง', variants: [
+      ['v-bed-gry-5', 'สีเทา', '5 ฟุต', [3, 2, 4]],
+      ['v-bed-gry-6', 'สีเทา', '6 ฟุต', [4, 3, 3]],
+      ['v-bed-crm-6', 'สีครีม', '6 ฟุต', [2, 2, 1]]
+    ] },
+    { id: 'p-chair', name: 'เก้าอี้ทานข้าว', category: 'เก้าอี้', variants: [
+      ['v-chair-oak-std', 'สีโอ๊ค', 'มาตรฐาน', [16, 12, 8]],
+      ['v-chair-blk-std', 'สีดำ', 'มาตรฐาน', [10, 8, 12]]
+    ] },
+    { id: 'p-office', name: 'เก้าอี้สำนักงาน', category: 'เก้าอี้', variants: [
+      ['v-office-blk-low', 'สีดำ', 'พนักพิงกลาง', [7, 5, 6]],
+      ['v-office-blk-high', 'สีดำ', 'พนักพิงสูง', [4, 3, 2]],
+      ['v-office-gry-high', 'สีเทา', 'พนักพิงสูง', [2, 3, 1]]
+    ] }
+  ];
+
+  // [เวลา, สาขา, variant, เข้า/ออก, จำนวน, เหตุผล, ข้อความเหตุผลอื่น, หมายเหตุ, ผู้บันทึก]
+  // v-sofa-gry-3 ที่สาขา 2: 4 → ออก 3 → เข้า 5 ใช้ทดสอบว่าแก้ย้อนหลังแล้วติดลบระหว่างทางไม่ได้
+  var activity = [
+    ['2026-12-22T10:15:00+07:00', 'b2', 'v-sofa-gry-3', 'out', 3, 'sold', '', '', 'e2'],
+    ['2026-12-23T09:40:00+07:00', 'b1', 'v-chair-oak-std', 'out', 4, 'sold', '', '', 'e2'],
+    ['2026-12-23T14:05:00+07:00', 'b3', 'v-wardrobe-wht-120', 'out', 1, 'sold', '', '', 'e3'],
+    ['2026-12-24T11:20:00+07:00', 'b2', 'v-sofa-gry-3', 'in', 5, 'receive', '', 'ของล็อตใหม่', 'e1'],
+    ['2026-12-24T16:30:00+07:00', 'b1', 'v-bed-gry-6', 'out', 1, 'other', 'ผ้าหุ้มมีตำหนิ ส่งคืนโรงงาน', '', 'e1'],
+    ['2026-12-25T10:00:00+07:00', 'b3', 'v-office-blk-low', 'in', 4, 'receive', '', '', 'e3'],
+    ['2026-12-26T13:45:00+07:00', 'b1', 'v-tv-wal-150', 'out', 2, 'sold', '', '', 'e2'],
+    ['2026-12-27T15:10:00+07:00', 'b2', 'v-bed-gry-5', 'out', 1, 'sold', '', '', 'e3']
+  ];
+
+  function build() {
+    var movements = [];
+    var seq = 1;
+    function add(at, branchId, variantId, type, qty, reason, reasonText, note, by) {
+      movements.push({
+        id: 'm' + seq, seq: seq, at: at, branchId: branchId, variantId: variantId, type: type,
+        qty: qty, reason: reason, reasonText: reasonText, note: note, by: by, edits: []
+      });
+      seq += 1;
+    }
+    catalog.forEach(function (p) {
+      p.variants.forEach(function (v) {
+        v[3].forEach(function (qty, i) {
+          if (qty !== null) {
+            add('2026-12-21T09:00:00+07:00', branches[i].id, v[0], 'in', qty, 'opening', '', '', 'e1');
+          }
+        });
+      });
+    });
+    activity.forEach(function (a) { add.apply(null, a); });
+    return {
+      version: 1,
+      fixtureId: 'TLK-SAMPLE-01',
+      nextSeq: seq,
+      products: catalog.map(function (p) {
+        return {
+          id: p.id, name: p.name, category: p.category,
+          variants: p.variants.map(function (v) { return { id: v[0], color: v[1], size: v[2] }; })
+        };
+      }),
+      movements: movements
+    };
+  }
+
+  window.TLK_DATA = {
+    fixtureId: 'TLK-SAMPLE-01',
+    branches: branches,
+    employees: employees,
+    categories: categories,
+    build: build
+  };
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.TLK_DATA;
+  var STORE_KEY = 'tlk-stock-v1';
+  var SESSION_KEY = 'tlk-stock-session-v1';
+  var MAX_QTY = 99999;
+  var HISTORY_PAGE = 40;
+
+  /* ---------- ข้อมูลและการเก็บ ---------- */
+
+  var state = null;
+  var session = null;
+  var loadWarning = '';
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function validState(s) {
+    return !!s && s.version === 1 && Array.isArray(s.products) && Array.isArray(s.movements) &&
+      Number.isInteger(s.nextSeq) &&
+      s.products.every(function (p) { return p && p.id && p.name && Array.isArray(p.variants); }) &&
+      s.movements.every(function (m) { return m && Number.isInteger(m.qty) && Array.isArray(m.edits); });
+  }
+
+  function readStore() {
+    var raw;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {
+      loadWarning = 'เบราว์เซอร์นี้ไม่อนุญาตให้เก็บข้อมูล จึงบันทึกรายการไม่ได้';
+      return null;
+    }
+    if (!raw) return null;
+    try {
+      var s = JSON.parse(raw);
+      if (validState(s)) return s;
+    } catch (e) { /* ข้อมูลเสีย ใช้ข้อมูลตัวอย่างแทนด้านล่าง */ }
+    try { localStorage.setItem(STORE_KEY + '-damaged', raw); } catch (e) { /* สำรองไม่ได้ก็เปิดแอปต่อ */ }
+    loadWarning = 'อ่านข้อมูลเดิมไม่ได้ จึงแสดงข้อมูลตัวอย่างแทน';
+    return null;
+  }
+
+  function writeStore(s) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); return true; } catch (e) { return false; }
+  }
+
+  function employee() {
+    return session ? DATA.employees.find(function (e) { return e.id === session.employeeId; }) || null : null;
+  }
+  function isManager() { var e = employee(); return !!e && e.role === 'manager'; }
+  function roleLabel(e) { return e.role === 'manager' ? 'Manager' : 'พนักงาน'; }
+  function employeeName(id) {
+    var e = DATA.employees.find(function (x) { return x.id === id; });
+    return e ? e.name : 'ไม่ทราบ';
+  }
+  function branchName(id) {
+    var b = DATA.branches.find(function (x) { return x.id === id; });
+    return b ? b.name : 'ไม่ทราบ';
+  }
+
+  function findVariant(s, variantId) {
+    for (var i = 0; i < s.products.length; i++) {
+      var v = s.products[i].variants.find(function (x) { return x.id === variantId; });
+      if (v) return { product: s.products[i], variant: v };
+    }
+    return null;
+  }
+
+  function signed(m) { return m.type === 'in' ? m.qty : -m.qty; }
+
+  // ยอดคงเหลือคำนวณจากรายการทั้งหมดเสมอ ไม่เก็บตัวเลขยอดแยกไว้
+  function balances(s) {
+    var map = {};
+    s.movements.forEach(function (m) {
+      var k = m.variantId + '|' + m.branchId;
+      map[k] = (map[k] || 0) + signed(m);
+    });
+    return map;
+  }
+  function stockOf(s, variantId, branchId) { return balances(s)[variantId + '|' + branchId] || 0; }
+
+  // ไล่ยอดตามลำดับที่บันทึก คืนรายการแรกที่ทำให้ยอดติดลบ
+  function firstNegative(s, variantId, branchId) {
+    var bal = 0;
+    var list = s.movements.filter(function (m) { return m.variantId === variantId && m.branchId === branchId; })
+      .sort(function (a, b) { return a.seq - b.seq; });
+    for (var i = 0; i < list.length; i++) {
+      bal += signed(list[i]);
+      if (bal < 0) return { movement: list[i], balance: bal };
+    }
+    return null;
+  }
+
+  /* ---------- กติกา ---------- */
+
+  function clean(t) { return String(t === undefined || t === null ? '' : t).trim().replace(/\s+/g, ' '); }
+  function same(a, b) { return clean(a).toLowerCase() === clean(b).toLowerCase(); }
+  function fail(field, error) { return { ok: false, field: field, error: error }; }
+
+  function parseQty(raw) {
+    var t = clean(raw).replace(/[๐-๙]/g, function (c) { return String(c.charCodeAt(0) - 0x0E50); });
+    if (!t) return { error: 'กรอกจำนวนก่อนบันทึก' };
+    if (/^[-−]\s*\d/.test(t)) return { error: 'จำนวนติดลบไม่ได้ กรอกตั้งแต่ 1 ขึ้นไป' };
+    if (/^\d*[.,]\d+$/.test(t)) return { error: 'จำนวนต้องเป็นเลขเต็ม ไม่มีจุดหรือจุลภาค' };
+    if (!/^\d+$/.test(t)) return { error: 'จำนวนต้องเป็นตัวเลขเท่านั้น' };
+    var n = Number(t);
+    if (n === 0) return { error: 'จำนวนต้องมากกว่า 0' };
+    if (n > MAX_QTY) return { error: 'จำนวนมากเกินไป กรอกได้ไม่เกิน 99,999' };
+    return { value: n };
+  }
+
+  // อ่านข้อมูลล่าสุดก่อนเขียนทุกครั้ง กันสองแท็บเขียนทับกัน
+  function commit(change) {
+    var draft = clone(readStore() || state);
+    var result = change(draft);
+    if (!result.ok) return result;
+    if (!writeStore(draft)) return fail('form', 'บันทึกไม่สำเร็จ พื้นที่เก็บข้อมูลเต็มหรือถูกปิดไว้');
+    state = draft;
+    return result;
+  }
+
+  function checkReason(type, reason, reasonText) {
+    if (type !== 'out') return null;
+    if (reason !== 'sold' && reason !== 'other') return fail('reason', 'เลือกเหตุผลของการนำออก');
+    if (reason === 'other' && !clean(reasonText)) return fail('reasonText', 'กรอกเหตุผลก่อนบันทึก');
+    return null;
+  }
+
+  function recordMovement(input) {
+    if (!employee()) return fail('form', 'เลือกชื่อพนักงานก่อนบันทึก');
+    return commit(function (s) {
+      if (input.type !== 'in' && input.type !== 'out') return fail('form', 'เลือกรับเข้าหรือนำออก');
+      if (!DATA.branches.some(function (b) { return b.id === input.branchId; })) return fail('branch', 'เลือกสาขา');
+      if (!findVariant(s, input.variantId)) return fail('variant', 'เลือกสินค้า สี และขนาดให้ครบ');
+      var q = parseQty(input.qty);
+      if (q.error) return fail('qty', q.error);
+      var bad = checkReason(input.type, input.reason, input.reasonText);
+      if (bad) return bad;
+      var have = stockOf(s, input.variantId, input.branchId);
+      if (input.type === 'out' && q.value > have) {
+        return fail('qty', have === 0
+          ? 'นำออกไม่ได้ ' + branchName(input.branchId) + ' ไม่มีสินค้านี้เหลือแล้ว'
+          : 'นำออกได้ไม่เกิน ' + num(have) + ' ชิ้น ตามที่เหลือใน' + branchName(input.branchId));
+      }
+      var m = {
+        id: 'm' + s.nextSeq, seq: s.nextSeq, at: new Date().toISOString(),
+        branchId: input.branchId, variantId: input.variantId, type: input.type, qty: q.value,
+        reason: input.type === 'in' ? 'receive' : input.reason,
+        reasonText: input.type === 'out' && input.reason === 'other' ? clean(input.reasonText) : '',
+        note: clean(input.note), by: session.employeeId, edits: []
+      };
+      s.nextSeq += 1;
+      s.movements.push(m);
+      return { ok: true, movement: m, balance: have + signed(m) };
+    });
+  }
+
+  function editMovement(id, input) {
+    if (!employee()) return fail('form', 'เลือกชื่อพนักงานก่อนแก้ไข');
+    return commit(function (s) {
+      var m = s.movements.find(function (x) { return x.id === id; });
+      if (!m) return fail('form', 'ไม่พบรายการนี้แล้ว อาจมีการรีเซ็ตข้อมูล');
+      var q = parseQty(input.qty);
+      if (q.error) return fail('qty', q.error);
+      var bad = checkReason(m.type, input.reason, input.reasonText);
+      if (bad) return bad;
+      var before = { qty: m.qty, reason: reasonLabel(m), note: m.note };
+      m.qty = q.value;
+      if (m.type === 'out') {
+        m.reason = input.reason;
+        m.reasonText = input.reason === 'other' ? clean(input.reasonText) : '';
+      }
+      m.note = clean(input.note);
+      var after = { qty: m.qty, reason: reasonLabel(m), note: m.note };
+      var changes = ['qty', 'reason', 'note'].filter(function (f) { return before[f] !== after[f]; })
+        .map(function (f) { return { field: f, from: before[f], to: after[f] }; });
+      if (!changes.length) return fail('form', 'ยังไม่มีอะไรเปลี่ยนจากเดิม');
+      var neg = firstNegative(s, m.variantId, m.branchId);
+      if (neg) {
+        return fail('qty', 'แก้เป็น ' + num(m.qty) + ' ไม่ได้ เพราะสต็อกจะติดลบ ' + num(-neg.balance) + ' ชิ้น ที่รายการ' +
+          (neg.movement.type === 'in' ? 'รับเข้า' : 'นำออก') + 'วันที่ ' + fmtDateTime(neg.movement.at));
+      }
+      m.edits.push({ at: new Date().toISOString(), by: session.employeeId, changes: changes });
+      return { ok: true, movement: m, balance: stockOf(s, m.variantId, m.branchId) };
+    });
+  }
+
+  function newId(prefix, s) { var id = prefix + s.nextSeq; s.nextSeq += 1; return id; }
+
+  function splitList(raw) {
+    var out = [];
+    String(raw || '').split(/[,\n]/).map(clean).filter(Boolean).forEach(function (t) {
+      if (!out.some(function (x) { return same(x, t); })) out.push(t);
+    });
+    return out;
+  }
+
+  var MANAGER_ONLY = 'เฉพาะ Manager เท่านั้นที่เพิ่มสินค้า สี หรือขนาดได้';
+
+  function addProduct(input) {
+    if (!isManager()) return fail('form', MANAGER_ONLY);
+    return commit(function (s) {
+      var name = clean(input.name);
+      if (!name) return fail('name', 'กรอกชื่อสินค้า');
+      if (s.products.some(function (p) { return same(p.name, name); })) {
+        return fail('name', 'มีสินค้าชื่อนี้แล้ว ถ้าต้องการเพิ่มสีหรือขนาด ให้กดที่สินค้าเดิม');
+      }
+      if (DATA.categories.indexOf(input.category) < 0) return fail('category', 'เลือกหมวดหมู่');
+      var colors = splitList(input.colors), sizes = splitList(input.sizes);
+      if (!colors.length) return fail('colors', 'กรอกอย่างน้อย 1 สี');
+      if (!sizes.length) return fail('sizes', 'กรอกอย่างน้อย 1 ขนาด');
+      var p = { id: newId('p', s), name: name, category: input.category, variants: [] };
+      colors.forEach(function (c) {
+        sizes.forEach(function (z) { p.variants.push({ id: newId('v', s), color: c, size: z }); });
+      });
+      s.products.push(p);
+      return { ok: true, product: p };
+    });
+  }
+
+  // kind: 'color' หรือ 'size' · pairWith: รายการของอีกฝั่งที่จะจับคู่ด้วย
+  function addOption(productId, kind, value, pairWith) {
+    if (!isManager()) return fail('form', MANAGER_ONLY);
+    return commit(function (s) {
+      var p = s.products.find(function (x) { return x.id === productId; });
+      if (!p) return fail('form', 'ไม่พบสินค้านี้');
+      if (kind !== 'color' && kind !== 'size') return fail('form', 'เลือกว่าจะเพิ่มสีหรือขนาด');
+      var other = kind === 'color' ? 'size' : 'color';
+      var name = clean(value);
+      if (!name) return fail('value', kind === 'color' ? 'กรอกชื่อสี' : 'กรอกขนาด');
+      var known = uniq(p.variants.map(function (v) { return v[other]; }));
+      var pairs = (pairWith || []).filter(function (x) { return known.indexOf(x) >= 0; });
+      if (!pairs.length) return fail('pairs', other === 'size' ? 'เลือกอย่างน้อย 1 ขนาด' : 'เลือกอย่างน้อย 1 สี');
+      var existing = p.variants.find(function (v) { return same(v[kind], name); });
+      if (existing) name = existing[kind];
+      var added = 0;
+      pairs.forEach(function (o) {
+        if (p.variants.some(function (v) { return v[kind] === name && v[other] === o; })) return;
+        var v = { id: newId('v', s) };
+        v[kind] = name; v[other] = o;
+        p.variants.push(v);
+        added += 1;
+      });
+      if (!added) return fail('value', 'สินค้านี้มีสีและขนาดนี้อยู่แล้ว');
+      return { ok: true, product: p, added: added };
+    });
+  }
+
+  function resetData() {
+    var s = DATA.build();
+    if (!writeStore(s)) return fail('form', 'รีเซ็ตไม่สำเร็จ เบราว์เซอร์ไม่อนุญาตให้เก็บข้อมูล');
+    state = s;
+    return { ok: true };
+  }
+
+  function setSession(employeeId, branchId) {
+    if (!DATA.employees.some(function (e) { return e.id === employeeId; })) return fail('employee', 'เลือกชื่อพนักงาน');
+    if (!DATA.branches.some(function (b) { return b.id === branchId; })) return fail('branch', 'เลือกสาขา');
+    session = { employeeId: employeeId, branchId: branchId };
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) { /* ใช้ต่อได้จนกว่าจะปิดหน้า */ }
+    return { ok: true };
+  }
+
+  function loadSession() {
+    try {
+      var x = JSON.parse(localStorage.getItem(SESSION_KEY));
+      if (x && setSession(x.employeeId, x.branchId).ok) return;
+    } catch (e) { /* ให้เลือกใหม่ */ }
+    session = null;
+  }
+
+  /* ---------- ตัวช่วยแสดงผล ---------- */
+
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(n) { return Number(n).toLocaleString('en-US'); }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+
+  var TZ = 'Asia/Bangkok';
+  var fDate = new Intl.DateTimeFormat('th-TH', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric' });
+  var fTime = new Intl.DateTimeFormat('th-TH', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
+  function fmtDate(iso) { return fDate.format(new Date(iso)); }
+  function fmtTime(iso) { return fTime.format(new Date(iso)) + ' น.'; }
+  function fmtDateTime(iso) { return fmtDate(iso) + ' ' + fmtTime(iso); }
+
+  function reasonLabel(m) {
+    if (m.reason === 'opening') return 'ยอดยกมา';
+    if (m.reason === 'receive') return 'รับของเข้า';
+    if (m.reason === 'sold') return 'ขายแล้ว';
+    return 'อื่นๆ: ' + m.reasonText;
+  }
+
+  var ICONS = {
+    stock: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+    summary: '<path d="M4 5h16v14H4zM4 10h16M10 10v9"/>',
+    record: '<path d="M8 4v15M4.5 15.5L8 19l3.5-3.5M16 20V5M12.500 8.500L16 5l3.500 3.500"/>',
+    history: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    chevron: '<path d="M7 10l5 5 5-5"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="M15.500 15.500L20 20"/>',
+    edit: '<path d="M5 19l1-4L15.500 5.500l3 3L9 18z"/>',
+    'โต๊ะ': '<path d="M3 8h18M5.500 8v11M18.500 8v11"/>',
+    'ตู้': '<path d="M5 4h14v15H5zM12 4v15M10 11v2M14 11v2M7 19v1.500M17 19v1.500"/>',
+    'โซฟา': '<path d="M6 11V7h12v4M3.500 10.500H6V14h12v-3.500h2.500V18h-17zM6 18v2M18 18v2"/>',
+    'เตียง': '<path d="M3.500 5v15M3.500 17h17v3M20.500 17v-5h-17M7 12V9.500h5V12"/>',
+    'เก้าอี้': '<path d="M7 4v16M7 13h10v7M7 5h1.500v8"/>',
+    'อื่นๆ': '<path d="M5 5h14v14H5z"/>'
+  };
+  function icon(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS['อื่นๆ']) + '</svg>';
+  }
+
+  function options(list, selected, placeholder) {
+    var h = placeholder === undefined ? '' : '<option value="">' + esc(placeholder) + '</option>';
+    return h + list.map(function (o) {
+      var v = typeof o === 'string' ? o : o.id, t = typeof o === 'string' ? o : o.name;
+      return '<option value="' + esc(v) + '"' + (v === selected ? ' selected' : '') + '>' + esc(t) + '</option>';
+    }).join('');
+  }
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setHTML(sel, html) { var el = $(sel); if (el) el.innerHTML = html; }
+
+  function showError(root, res) {
+    clearErrors(root);
+    var slot = $('[data-error="' + res.field + '"]', root) || $('[data-error="form"]', root);
+    if (slot) slot.textContent = res.error;
+    var input = $('[data-field="' + res.field + '"]', root);
+    if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+    if (slot && slot.scrollIntoView) slot.scrollIntoView({ block: 'center' });
+  }
+  function clearErrors(root) {
+    $all('[data-error]', root).forEach(function (e) { e.textContent = ''; });
+    $all('[aria-invalid]', root).forEach(function (e) { e.removeAttribute('aria-invalid'); });
+  }
+  function errorSlot(field) { return '<p class="error" role="alert" data-error="' + field + '"></p>'; }
+
+  var toastTimer;
+  function toast(text) {
+    var el = $('#toast');
+    el.textContent = text;
+    el.className = 'show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = ''; }, 3500);
+  }
+
+  /* ---------- สถานะหน้าจอ ---------- */
+
+  var VIEWS = [
+    { id: 'stock', label: 'สต็อก' },
+    { id: 'summary', label: 'สรุป' },
+    { id: 'record', label: 'บันทึก' },
+    { id: 'history', label: 'ประวัติ' }
+  ];
+  var ui = {
+    view: 'stock',
+    stock: { q: '', category: '', color: '', size: '' },
+    summary: { q: '', category: '' },
+    history: { branchId: '', limit: HISTORY_PAGE },
+    rec: null,
+    start: { employeeId: '', branchId: '' }
+  };
+
+  function freshRecord(type) {
+    return { type: type || 'in', branchId: session.branchId, productId: '', color: '', size: '',
+      qty: '', reason: 'sold', reasonText: '', note: '' };
+  }
+
+  function go(view) {
+    if (location.hash === '#' + view) { ui.view = view; render(); } else { location.hash = view; }
+  }
+
+  function currentHashView() {
+    var h = location.hash.slice(1);
+    return VIEWS.some(function (v) { return v.id === h; }) ? h : 'stock';
+  }
+
+  /* ---------- หน้าเริ่มใช้ ---------- */
+
+  function personChoices(name, selected) {
+    return DATA.employees.map(function (e) {
+      return '<label class="choice"><input type="radio" name="' + name + '" value="' + e.id + '"' +
+        (e.id === selected ? ' checked' : '') + '><span>' + esc(e.name) + '<small>' + roleLabel(e) + '</small></span></label>';
+    }).join('');
+  }
+  function branchChoices(name, selected) {
+    return DATA.branches.map(function (b) {
+      return '<label class="choice"><input type="radio" name="' + name + '" value="' + b.id + '"' +
+        (b.id === selected ? ' checked' : '') + '><span>' + esc(b.name) + '</span></label>';
+    }).join('');
+  }
+  function sessionFields(employeeId, branchId) {
+    return '<fieldset><legend>ชื่อพนักงาน</legend><div class="choices people">' + personChoices('employee', employeeId) + '</div>' +
+      errorSlot('employee') + '</fieldset>' +
+      '<fieldset><legend>สาขาที่ทำงาน</legend><div class="choices three">' + branchChoices('branch', branchId) + '</div>' +
+      errorSlot('branch') + '</fieldset>';
+  }
+
+  function renderStart() {
+    $('#app').innerHTML = '<main class="start"><form id="start-form" novalidate>' +
+      '<p class="shop">ตั้งเลี่ยงกวง เฟอร์นิเจอร์</p><h1>สต็อกสินค้า 3 สาขา</h1>' +
+      sessionFields('', '') +
+      '<button class="btn primary block" type="submit">เริ่มใช้งาน</button>' +
+      '<p class="hint">ข้อมูลตัวอย่างสำหรับทดลองใช้ เก็บอยู่ในเครื่องนี้เท่านั้น</p></form></main>';
+  }
+
+  /* ---------- โครงหน้าหลัก ---------- */
+
+  function renderShell() {
+    var e = employee();
+    $('#app').innerHTML =
+      '<div class="layout"><header class="top"><p class="shop">ตั้งเลี่ยงกวง เฟอร์นิเจอร์</p>' +
+      '<button class="context" type="button" data-act="session" aria-label="สลับพนักงานหรือสาขา ตอนนี้คือ ' +
+      esc(branchName(session.branchId) + ' ' + e.name + ' ' + roleLabel(e)) + '">' +
+      '<span><b>' + esc(branchName(session.branchId)) + '</b><small>' + esc(e.name) + ' · ' + roleLabel(e) + '</small></span>' +
+      icon('chevron') + '</button></header>' +
+      '<nav class="nav" aria-label="เมนูหลัก">' + VIEWS.map(function (v) {
+        return '<a href="#' + v.id + '"' + (v.id === ui.view ? ' aria-current="page"' : '') + '>' + icon(v.id) + '<span>' + v.label + '</span></a>';
+      }).join('') + '</nav><main id="main" tabindex="-1"></main></div>';
+  }
+
+  function render() {
+    if (!session) { renderStart(); return; }
+    renderShell();
+    ({ stock: renderStock, summary: renderSummary, record: renderRecord, history: renderHistory })[ui.view]();
+  }
+
+  function pageHead(title, sub, action) {
+    return '<div class="page-head"><div><h1>' + esc(title) + '</h1>' + (sub ? '<p id="page-sub">' + esc(sub) + '</p>' : '') + '</div>' + (action || '') + '</div>';
+  }
+  function searchBox(id, value) {
+    return '<label class="search">' + icon('search') + '<span class="sr">ค้นหาชื่อสินค้า</span>' +
+      '<input id="' + id + '" type="search" autocomplete="off" placeholder="ค้นหาชื่อสินค้า" value="' + esc(value) + '"></label>';
+  }
+  function addProductButton() {
+    return isManager() ? '<button class="btn" type="button" data-act="add-product">' + icon('plus') + 'เพิ่มสินค้า</button>' : '';
+  }
+  function addOptionButton(p) {
+    return isManager() ? '<button class="link" type="button" data-act="add-option" data-id="' + esc(p.id) +
+      '" aria-label="เพิ่มสีหรือขนาดให้ ' + esc(p.name) + '">เพิ่มสี/ขนาด</button>' : '';
+  }
+  function groupHead(p) {
+    return '<div class="group-head">' + icon(p.category) + '<div><h2>' + esc(p.name) + '</h2><p>' + esc(p.category) + '</p></div>' + addOptionButton(p) + '</div>';
+  }
+  function matches(p, q) { return !clean(q) || p.name.toLowerCase().indexOf(clean(q).toLowerCase()) >= 0; }
+
+  /* ---------- หน้าสต็อก ---------- */
+
+  // แสดงเฉพาะ variant ที่สาขานี้เคยมีรายการ และ variant ใหม่ที่ยังไม่มีรายการในสาขาใดเลย
+  function branchCatalog(branchId) {
+    var here = {}, any = {};
+    state.movements.forEach(function (m) {
+      any[m.variantId] = true;
+      if (m.branchId === branchId) here[m.variantId] = true;
+    });
+    return state.products.map(function (p) {
+      return { product: p, variants: p.variants.filter(function (v) { return here[v.id] || !any[v.id]; }) };
+    }).filter(function (g) { return g.variants.length; });
+  }
+
+  function renderStock() {
+    var cat = branchCatalog(session.branchId);
+    var all = [].concat.apply([], cat.map(function (g) { return g.variants; }));
+    var f = ui.stock;
+    var cats = DATA.categories.filter(function (c) { return cat.some(function (g) { return g.product.category === c; }); });
+    var colors = uniq(all.map(function (v) { return v.color; })), sizes = uniq(all.map(function (v) { return v.size; }));
+    if (cats.indexOf(f.category) < 0) f.category = '';
+    if (colors.indexOf(f.color) < 0) f.color = '';
+    if (sizes.indexOf(f.size) < 0) f.size = '';
+    $('#main').innerHTML = pageHead('สต็อก' + branchName(session.branchId), ' ', addProductButton()) +
+      '<div class="filters">' + searchBox('stock-q', f.q) + '<div class="selects">' +
+      '<label><span>หมวดหมู่</span><select id="stock-category">' + options(cats, f.category, 'ทั้งหมด') + '</select></label>' +
+      '<label><span>สี</span><select id="stock-color">' + options(colors, f.color, 'ทั้งหมด') + '</select></label>' +
+      '<label><span>ขนาด</span><select id="stock-size">' + options(sizes, f.size, 'ทั้งหมด') + '</select></label></div></div>' +
+      '<div id="stock-list" class="groups"></div>';
+    renderStockList();
+  }
+
+  function renderStockList() {
+    var f = ui.stock, bal = balances(state), pieces = 0, count = 0;
+    var html = branchCatalog(session.branchId).filter(function (g) {
+      return matches(g.product, f.q) && (!f.category || g.product.category === f.category);
+    }).map(function (g) {
+      var vs = g.variants.filter(function (v) { return (!f.color || v.color === f.color) && (!f.size || v.size === f.size); });
+      if (!vs.length) return '';
+      return '<section class="group">' + groupHead(g.product) + '<ul>' + vs.map(function (v) {
+        var n = bal[v.id + '|' + session.branchId] || 0;
+        pieces += n; count += 1;
+        return '<li><button class="row" type="button" data-act="variant" data-id="' + esc(v.id) + '"><span class="vname">' + esc(v.color) +
+          '<small>' + esc(v.size) + '</small></span><span class="qty' + (n ? '' : ' zero') + '"><b>' + num(n) + '</b> ชิ้น</span></button></li>';
+      }).join('') + '</ul></section>';
+    }).join('');
+    setHTML('#stock-list', html || '<div class="empty"><p>ไม่พบสินค้าที่ตรงกับที่ค้นหา</p><button class="btn" type="button" data-act="clear-stock">ล้างตัวกรอง</button></div>');
+    setHTML('#page-sub', num(count) + ' แบบ รวม ' + num(pieces) + ' ชิ้น');
+  }
+
+  /* ---------- หน้าสรุป ---------- */
+
+  function renderSummary() {
+    $('#main').innerHTML = pageHead('สรุปทั้ง 3 สาขา', ' ') +
+      '<div class="filters inline">' + searchBox('summary-q', ui.summary.q) +
+      '<label class="grow"><span class="sr">หมวดหมู่</span><select id="summary-category">' + options(DATA.categories, ui.summary.category, 'ทุกหมวดหมู่') + '</select></label></div>' +
+      '<div id="summary-list"></div>';
+    renderSummaryList();
+  }
+
+  function renderSummaryList() {
+    var f = ui.summary, bal = balances(state), count = 0;
+    var totals = DATA.branches.map(function () { return 0; });
+    function cells(ns) {
+      return ns.map(function (n) { return '<td class="' + (n ? '' : 'zero') + '">' + num(n) + '</td>'; }).join('') +
+        '<td class="sum">' + num(ns.reduce(function (a, b) { return a + b; }, 0)) + '</td>';
+    }
+    var body = state.products.filter(function (p) {
+      return matches(p, f.q) && (!f.category || p.category === f.category);
+    }).map(function (p) {
+      return '<tbody><tr class="prow"><th colspan="5" scope="rowgroup"><div><span>' + esc(p.name) + '</span>' + addOptionButton(p) + '</div></th></tr>' +
+        p.variants.map(function (v) {
+          var ns = DATA.branches.map(function (b, i) {
+            var n = bal[v.id + '|' + b.id] || 0;
+            totals[i] += n;
+            return n;
+          });
+          count += 1;
+          return '<tr data-variant="' + esc(v.id) + '"><th scope="row">' + esc(v.color) + '<small>' + esc(v.size) + '</small></th>' + cells(ns) + '</tr>';
+        }).join('') + '</tbody>';
+    }).join('');
+    if (!count) {
+      setHTML('#summary-list', '<div class="empty"><p>ไม่พบสินค้าที่ตรงกับที่ค้นหา</p><button class="btn" type="button" data-act="clear-summary">ล้างตัวกรอง</button></div>');
+      setHTML('#page-sub', '0 แบบ');
+      return;
+    }
+    setHTML('#summary-list', '<table class="summary"><thead><tr><th scope="col">สินค้า</th>' + DATA.branches.map(function (b) {
+      return '<th scope="col">' + esc(b.name) + '</th>';
+    }).join('') + '<th scope="col">รวม</th></tr></thead><tbody class="grand"><tr><th scope="row">ยอดรวม</th>' + cells(totals) + '</tr></tbody>' + body + '</table>');
+    setHTML('#page-sub', num(count) + ' แบบ หน่วยเป็นชิ้น');
+  }
+
+  /* ---------- หน้าบันทึก ---------- */
+
+  function recProduct() {
+    return ui.rec ? state.products.find(function (p) { return p.id === ui.rec.productId; }) || null : null;
+  }
+  function recVariant() {
+    var p = recProduct();
+    return p ? p.variants.find(function (v) { return v.color === ui.rec.color && v.size === ui.rec.size; }) || null : null;
+  }
+  function recColors(p) { return p ? uniq(p.variants.map(function (v) { return v.color; })) : []; }
+  function recSizes(p, color) {
+    return p ? p.variants.filter(function (v) { return v.color === color; }).map(function (v) { return v.size; }) : [];
+  }
+  // เปลี่ยนสินค้าหรือสีแล้ว ตัวเลือกที่ไม่มีจริงต้องหลุดออก เหลือตัวเลือกเดียวก็เลือกให้
+  function settleRecord() {
+    var r = ui.rec, p = recProduct();
+    if (!p) { r.productId = ''; r.color = ''; r.size = ''; return; }
+    var cs = recColors(p);
+    if (cs.indexOf(r.color) < 0) r.color = cs.length === 1 ? cs[0] : '';
+    var zs = recSizes(p, r.color);
+    if (zs.indexOf(r.size) < 0) r.size = zs.length === 1 ? zs[0] : '';
+  }
+
+  function reasonFields(prefix, reason, reasonText) {
+    return '<fieldset><legend>เหตุผล</legend><div class="choices two">' +
+      '<label class="choice"><input type="radio" name="' + prefix + '-reason" value="sold"' + (reason === 'sold' ? ' checked' : '') + '><span>ขายแล้ว</span></label>' +
+      '<label class="choice"><input type="radio" name="' + prefix + '-reason" value="other"' + (reason === 'other' ? ' checked' : '') + '><span>อื่นๆ</span></label></div>' +
+      errorSlot('reason') + '<div class="other-reason"' + (reason === 'other' ? '' : ' hidden') + '><label class="field"><span>ระบุเหตุผล</span>' +
+      '<input id="' + prefix + '-reasonText" data-field="reasonText" maxlength="120" autocomplete="off" value="' + esc(reasonText) + '"></label>' +
+      errorSlot('reasonText') + '</div></fieldset>';
+  }
+  function qtyField(prefix, value) {
+    return '<div class="field"><label for="' + prefix + '-qty">จำนวน (ชิ้น)</label><div class="stepper">' +
+      '<button type="button" data-act="step" data-by="-1" data-for="' + prefix + '-qty" aria-label="ลดจำนวน">' + icon('minus') + '</button>' +
+      '<input id="' + prefix + '-qty" data-field="qty" inputmode="numeric" autocomplete="off" maxlength="12" value="' + esc(value) + '">' +
+      '<button type="button" data-act="step" data-by="1" data-for="' + prefix + '-qty" aria-label="เพิ่มจำนวน">' + icon('plus') + '</button></div>' +
+      errorSlot('qty') + '</div>';
+  }
+  function noteField(prefix, value) {
+    return '<label class="field"><span>หมายเหตุ (ไม่บังคับ)</span><input id="' + prefix + '-note" maxlength="200" autocomplete="off" value="' + esc(value) + '"></label>';
+  }
+
+  function renderRecord() {
+    if (!ui.rec) ui.rec = freshRecord();
+    settleRecord();
+    var r = ui.rec, p = recProduct();
+    $('#main').innerHTML = pageHead('บันทึกของเข้าออก', 'ผู้บันทึก: ' + employee().name) +
+      '<form id="record-form" class="panel form" novalidate>' +
+      '<div class="segment" role="radiogroup" aria-label="ประเภทรายการ">' +
+      '<label><input type="radio" name="rec-type" value="in"' + (r.type === 'in' ? ' checked' : '') + '><span>รับเข้า</span></label>' +
+      '<label><input type="radio" name="rec-type" value="out"' + (r.type === 'out' ? ' checked' : '') + '><span>นำออก</span></label></div>' +
+      '<label class="field"><span>สาขา</span><select id="rec-branch" data-field="branch">' + options(DATA.branches, r.branchId) + '</select></label>' + errorSlot('branch') +
+      '<label class="field"><span>สินค้า</span><select id="rec-product" data-field="variant">' + options(state.products, r.productId, 'เลือกสินค้า') + '</select></label>' +
+      '<div class="pair"><label class="field"><span>สี</span><select id="rec-color"' + (p ? '' : ' disabled') + '>' + options(recColors(p), r.color, 'เลือกสี') + '</select></label>' +
+      '<label class="field"><span>ขนาด</span><select id="rec-size"' + (p && r.color ? '' : ' disabled') + '>' + options(recSizes(p, r.color), r.size, 'เลือกขนาด') + '</select></label></div>' +
+      errorSlot('variant') + qtyField('rec', r.qty) +
+      '<div id="rec-balance"></div>' +
+      (r.type === 'out' ? reasonFields('rec', r.reason, r.reasonText) : '') + noteField('rec', r.note) + errorSlot('form') +
+      '<button class="btn primary block" type="submit">' + (r.type === 'in' ? 'บันทึกรับเข้า' : 'บันทึกนำออก') + '</button></form>';
+    renderRecBalance();
+  }
+
+  function balanceLine(label, now, afterLabel, after) {
+    return '<dl class="balance"><div><dt>' + label + '</dt><dd>' + num(now) + '</dd></div><div><dt>' + afterLabel + '</dt><dd' +
+      (after !== null && after < 0 ? ' class="bad"' : '') + '>' + (after === null ? '–' : num(after)) + '</dd></div></dl>';
+  }
+
+  function renderRecBalance() {
+    var v = recVariant(), r = ui.rec;
+    if (!v) { setHTML('#rec-balance', ''); return; }
+    var now = stockOf(state, v.id, r.branchId), q = parseQty(r.qty);
+    setHTML('#rec-balance', balanceLine('คงเหลือตอนนี้', now, 'หลังบันทึก', q.error ? null : now + (r.type === 'in' ? q.value : -q.value)));
+  }
+
+  function submitRecord(form) {
+    var v = recVariant(), r = ui.rec;
+    var res = recordMovement({ type: r.type, branchId: r.branchId, variantId: v ? v.id : '', qty: r.qty,
+      reason: r.reason, reasonText: r.reasonText, note: r.note });
+    if (!res.ok) { renderRecBalance(); showError(form, res); return; }
+    r.qty = ''; r.reason = 'sold'; r.reasonText = ''; r.note = '';
+    renderRecord();
+    toast((res.movement.type === 'in' ? 'รับเข้า ' : 'นำออก ') + num(res.movement.qty) + ' ชิ้นแล้ว ' + branchName(res.movement.branchId) + ' คงเหลือ ' + num(res.balance) + ' ชิ้น');
+  }
+
+  /* ---------- หน้าประวัติ ---------- */
+
+  function editSummary(m) {
+    var names = { qty: 'จำนวน', reason: 'เหตุผล', note: 'หมายเหตุ' };
+    return m.edits.slice().reverse().map(function (e) {
+      return '<li>' + esc(employeeName(e.by)) + ' แก้ไขเมื่อ ' + fmtDateTime(e.at) + '<br>' + e.changes.map(function (c) {
+        return names[c.field] + ' ' + esc(c.from === '' ? 'ว่าง' : c.from) + ' → ' + esc(c.to === '' ? 'ว่าง' : c.to);
+      }).join(', ') + '</li>';
+    }).join('');
+  }
+
+  function movementRow(m) {
+    var f = findVariant(state, m.variantId);
+    return '<li class="move" data-move="' + m.id + '"><div class="move-main"><p class="move-title">' + esc(f ? f.product.name : 'ไม่ทราบ') + '</p>' +
+      '<p>' + esc(f ? f.variant.color + ' · ' + f.variant.size : '') + '</p>' +
+      '<p class="meta">' + fmtTime(m.at) + ' · ' + esc(branchName(m.branchId)) + ' · ' + esc(reasonLabel(m)) + '</p>' +
+      (m.note ? '<p class="meta">หมายเหตุ: ' + esc(m.note) + '</p>' : '') +
+      '<p class="meta">ผู้บันทึก: ' + esc(employeeName(m.by)) + ' · ผู้แก้ไข: ' +
+      (m.edits.length ? esc(employeeName(m.edits[m.edits.length - 1].by)) : 'ไม่มี') + '</p>' +
+      (m.edits.length ? '<ul class="edits">' + editSummary(m) + '</ul>' : '') + '</div>' +
+      '<div class="move-side"><p class="delta ' + m.type + '"><small>' + (m.type === 'in' ? 'เข้า' : 'ออก') + '</small><b>' + (m.type === 'in' ? '+' : '−') + num(m.qty) + '</b></p>' +
+      '<button class="btn small" type="button" data-act="edit" data-id="' + m.id + '" aria-label="แก้ไขรายการ ' + esc(f ? f.product.name : '') + ' ' + fmtDateTime(m.at) + '">' + icon('edit') + 'แก้ไข</button></div></li>';
+  }
+
+  function renderHistory() {
+    var h = ui.history;
+    var list = state.movements.filter(function (m) { return !h.branchId || m.branchId === h.branchId; })
+      .sort(function (a, b) { return b.seq - a.seq; });
+    var html = '', day = '';
+    list.slice(0, h.limit).forEach(function (m) {
+      var d = fmtDate(m.at);
+      if (d !== day) { html += (day ? '</ul></section>' : '') + '<section class="day"><h2>' + d + '</h2><ul>'; day = d; }
+      html += movementRow(m);
+    });
+    if (day) html += '</ul></section>';
+    $('#main').innerHTML = pageHead('ประวัติ', num(list.length) + ' รายการ ล่าสุดอยู่บน') +
+      '<div class="segment tabs" role="radiogroup" aria-label="กรองตามสาขา">' +
+      [{ id: '', name: 'ทุกสาขา' }].concat(DATA.branches).map(function (b) {
+        return '<label><input type="radio" name="history-branch" value="' + b.id + '"' + (b.id === h.branchId ? ' checked' : '') + '><span>' + esc(b.name) + '</span></label>';
+      }).join('') + '</div>' + (html || '<div class="empty"><p>ยังไม่มีรายการ</p></div>') +
+      (list.length > h.limit ? '<button class="btn block" type="button" data-act="more">แสดงเพิ่มอีก ' + num(Math.min(HISTORY_PAGE, list.length - h.limit)) + ' รายการ</button>' : '');
+  }
+
+  /* ---------- กล่องโต้ตอบ ---------- */
+
+  var dlg = $('#dialog');
+  function openDialog(title, body) {
+    dlg.innerHTML = '<div class="dlg-head"><h2 id="dialog-title">' + esc(title) + '</h2><button class="icon-btn" type="button" data-act="close" aria-label="ปิด">' + icon('close') + '</button></div>' + body;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  function closeDialog() { if (dlg.open) dlg.close(); }
+
+  function openSession() {
+    openDialog('พนักงานและสาขา', '<form id="session-form" novalidate>' + sessionFields(session.employeeId, session.branchId) +
+      '<button class="btn primary block" type="submit">ใช้ชื่อและสาขานี้</button></form>' +
+      '<div class="dlg-foot"><p>ข้อมูลในแอปนี้เป็นข้อมูลตัวอย่าง เก็บอยู่ในเครื่องนี้เท่านั้น</p>' +
+      '<button class="btn danger" type="button" data-act="ask-reset">รีเซ็ตข้อมูลตัวอย่าง</button></div>');
+  }
+
+  function openReset() {
+    openDialog('รีเซ็ตข้อมูลตัวอย่าง?', '<p>รายการเข้าออก การแก้ไข และสินค้าที่เพิ่มไว้ในเครื่องนี้จะถูกลบ แล้วกลับเป็นข้อมูลตัวอย่างชุดแรก เรียกคืนไม่ได้</p>' + errorSlot('form') +
+      '<div class="actions"><button class="btn" type="button" data-act="close">ยกเลิก</button><button class="btn danger solid" type="button" data-act="reset">รีเซ็ตข้อมูล</button></div>');
+  }
+
+  function openVariant(id) {
+    var f = findVariant(state, id);
+    if (!f) return;
+    var ns = DATA.branches.map(function (b) { return stockOf(state, id, b.id); });
+    var recent = state.movements.filter(function (m) { return m.variantId === id && m.branchId === session.branchId; })
+      .sort(function (a, b) { return b.seq - a.seq; }).slice(0, 3);
+    openDialog(f.product.name, '<p class="sub">' + esc(f.variant.color + ' · ' + f.variant.size) + '</p>' +
+      '<dl class="branch-stock">' + DATA.branches.map(function (b, i) {
+        return '<div' + (b.id === session.branchId ? ' class="here"' : '') + '><dt>' + esc(b.name) + '</dt><dd>' + num(ns[i]) + '</dd></div>';
+      }).join('') + '</dl>' +
+      '<div class="actions"><button class="btn" type="button" data-act="record" data-type="in" data-id="' + esc(id) + '">รับเข้า</button>' +
+      '<button class="btn" type="button" data-act="record" data-type="out" data-id="' + esc(id) + '">นำออก</button></div>' +
+      '<h3>รายการล่าสุดใน' + esc(branchName(session.branchId)) + '</h3>' +
+      (recent.length ? '<ul class="recent">' + recent.map(function (m) {
+        return '<li><span>' + fmtDate(m.at) + ' · ' + esc(reasonLabel(m)) + '</span><b class="' + m.type + '">' + (m.type === 'in' ? '+' : '−') + num(m.qty) + '</b></li>';
+      }).join('') + '</ul>' : '<p class="sub">ยังไม่มีรายการ</p>'));
+  }
+
+  function openEdit(id) {
+    var m = state.movements.find(function (x) { return x.id === id; });
+    if (!m) return;
+    var f = findVariant(state, m.variantId);
+    openDialog('แก้ไขรายการ', '<p class="sub"><b>' + esc(f.product.name) + '</b><br>' + esc(f.variant.color + ' · ' + f.variant.size) + '<br>' +
+      (m.type === 'in' ? 'รับเข้า' : 'นำออก') + ' · ' + esc(branchName(m.branchId)) + ' · ' + fmtDateTime(m.at) + '</p>' +
+      '<form id="edit-form" data-id="' + m.id + '" novalidate>' + qtyField('edit', String(m.qty)) + '<div id="edit-balance"></div>' +
+      (m.type === 'out' ? reasonFields('edit', m.reason, m.reasonText) : '<p class="sub">เหตุผล: ' + esc(reasonLabel(m)) + '</p>') +
+      noteField('edit', m.note) + errorSlot('form') +
+      '<p class="hint">ประวัติจะบันทึกว่า ' + esc(employee().name) + ' เป็นผู้แก้ไข</p>' +
+      '<button class="btn primary block" type="submit">บันทึกการแก้ไข</button></form>');
+    renderEditBalance();
+  }
+  function renderEditBalance() {
+    var form = $('#edit-form'), m = form && state.movements.find(function (x) { return x.id === form.dataset.id; });
+    if (!m) return;
+    var now = stockOf(state, m.variantId, m.branchId), q = parseQty($('#edit-qty').value);
+    setHTML('#edit-balance', balanceLine('คงเหลือตอนนี้', now, 'หลังแก้ไข', q.error ? null : now - signed(m) + (m.type === 'in' ? q.value : -q.value)));
+  }
+
+  function openAddProduct() {
+    if (!isManager()) { toast(MANAGER_ONLY); return; }
+    openDialog('เพิ่มสินค้า', '<form id="product-form" novalidate>' +
+      '<label class="field"><span>ชื่อสินค้า</span><input id="np-name" data-field="name" maxlength="80" autocomplete="off"></label>' + errorSlot('name') +
+      '<label class="field"><span>หมวดหมู่</span><select id="np-category" data-field="category">' + options(DATA.categories, '', 'เลือกหมวดหมู่') + '</select></label>' + errorSlot('category') +
+      '<label class="field"><span>สี</span><input id="np-colors" data-field="colors" maxlength="200" autocomplete="off" placeholder="เช่น สีขาว, สีโอ๊ค"></label>' + errorSlot('colors') +
+      '<label class="field"><span>ขนาด</span><input id="np-sizes" data-field="sizes" maxlength="200" autocomplete="off" placeholder="เช่น 5 ฟุต, 6 ฟุต"></label>' + errorSlot('sizes') +
+      '<p class="hint" id="np-count">มีหลายสีหรือหลายขนาด ให้คั่นด้วยจุลภาค (,)</p>' + errorSlot('form') +
+      '<button class="btn primary block" type="submit">เพิ่มสินค้า</button></form>');
+  }
+
+  function openAddOption(productId, kind) {
+    if (!isManager()) { toast(MANAGER_ONLY); return; }
+    var p = state.products.find(function (x) { return x.id === productId; });
+    if (!p) return;
+    kind = kind || 'color';
+    var other = kind === 'color' ? 'size' : 'color';
+    var pairs = uniq(p.variants.map(function (v) { return v[other]; }));
+    openDialog('เพิ่มสีหรือขนาด', '<p class="sub">' + esc(p.name) + '</p><form id="option-form" data-id="' + esc(p.id) + '" data-kind="' + kind + '" novalidate>' +
+      '<div class="segment" role="radiogroup" aria-label="สิ่งที่จะเพิ่ม"><label><input type="radio" name="opt-kind" value="color"' + (kind === 'color' ? ' checked' : '') + '><span>เพิ่มสี</span></label>' +
+      '<label><input type="radio" name="opt-kind" value="size"' + (kind === 'size' ? ' checked' : '') + '><span>เพิ่มขนาด</span></label></div>' +
+      '<label class="field"><span>' + (kind === 'color' ? 'สีใหม่' : 'ขนาดใหม่') + '</span><input id="opt-value" data-field="value" maxlength="60" autocomplete="off"></label>' + errorSlot('value') +
+      '<fieldset><legend>' + (kind === 'color' ? 'มีในขนาด' : 'มีในสี') + '</legend><div class="checks">' + pairs.map(function (x) {
+        return '<label><input type="checkbox" name="opt-pair" value="' + esc(x) + '" checked><span>' + esc(x) + '</span></label>';
+      }).join('') + '</div>' + errorSlot('pairs') + '</fieldset>' + errorSlot('form') +
+      '<button class="btn primary block" type="submit">' + (kind === 'color' ? 'เพิ่มสี' : 'เพิ่มขนาด') + '</button></form>');
+  }
+
+  /* ---------- เหตุการณ์ ---------- */
+
+  var actions = {
+    session: openSession,
+    close: closeDialog,
+    'ask-reset': openReset,
+    reset: function () {
+      var res = resetData();
+      if (!res.ok) { showError(dlg, res); return; }
+      ui.rec = null;
+      ui.stock = { q: '', category: '', color: '', size: '' };
+      ui.summary = { q: '', category: '' };
+      ui.history = { branchId: '', limit: HISTORY_PAGE };
+      closeDialog(); render(); toast('กลับเป็นข้อมูลตัวอย่างแล้ว');
+    },
+    variant: function (el) { openVariant(el.dataset.id); },
+    record: function (el) {
+      var f = findVariant(state, el.dataset.id);
+      ui.rec = freshRecord(el.dataset.type);
+      ui.rec.productId = f.product.id; ui.rec.color = f.variant.color; ui.rec.size = f.variant.size;
+      closeDialog(); go('record');
+    },
+    edit: function (el) { openEdit(el.dataset.id); },
+    more: function () { ui.history.limit += HISTORY_PAGE; renderHistory(); },
+    'add-product': openAddProduct,
+    'add-option': function (el) { openAddOption(el.dataset.id); },
+    'clear-stock': function () { ui.stock = { q: '', category: '', color: '', size: '' }; renderStock(); },
+    'clear-summary': function () { ui.summary = { q: '', category: '' }; renderSummary(); },
+    step: function (el) {
+      var input = document.getElementById(el.dataset.for), q = parseQty(input.value);
+      var n = (q.error ? 0 : q.value) + Number(el.dataset.by);
+      input.value = String(Math.min(MAX_QTY, Math.max(1, n)));
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  };
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-act]');
+    if (el && actions[el.dataset.act]) actions[el.dataset.act](el);
+  });
+
+  document.addEventListener('input', function (ev) {
+    var t = ev.target, v = t.value;
+    if (t.id === 'stock-q') { ui.stock.q = v; renderStockList(); }
+    else if (t.id === 'summary-q') { ui.summary.q = v; renderSummaryList(); }
+    else if (t.id === 'rec-qty') { ui.rec.qty = v; renderRecBalance(); }
+    else if (t.id === 'rec-reasonText') ui.rec.reasonText = v;
+    else if (t.id === 'rec-note') ui.rec.note = v;
+    else if (t.id === 'edit-qty') renderEditBalance();
+    else if (t.id === 'np-colors' || t.id === 'np-sizes') {
+      var n = splitList($('#np-colors').value).length * splitList($('#np-sizes').value).length;
+      $('#np-count').textContent = n ? 'จะได้สินค้า ' + num(n) + ' แบบ (สี × ขนาด)' : 'มีหลายสีหรือหลายขนาด ให้คั่นด้วยจุลภาค (,)';
+    }
+    if (t.hasAttribute('aria-invalid')) clearErrors(t.form);
+  });
+
+  function rerenderRecord(focusSel) { renderRecord(); var el = $(focusSel); if (el) el.focus({ preventScroll: true }); }
+
+  document.addEventListener('change', function (ev) {
+    var t = ev.target, v = t.value;
+    if (/^stock-(category|color|size)$/.test(t.id)) { ui.stock[t.id.slice(6)] = v; renderStockList(); }
+    else if (t.id === 'summary-category') { ui.summary.category = v; renderSummaryList(); }
+    else if (t.name === 'rec-type') { ui.rec.type = v; rerenderRecord('input[name="rec-type"]:checked'); }
+    else if (t.id === 'rec-branch') { ui.rec.branchId = v; clearErrors(t.form); renderRecBalance(); }
+    else if (t.id === 'rec-product') { ui.rec.productId = v; rerenderRecord('#rec-product'); }
+    else if (t.id === 'rec-color') { ui.rec.color = v; rerenderRecord('#rec-color'); }
+    else if (t.id === 'rec-size') { ui.rec.size = v; clearErrors(t.form); renderRecBalance(); }
+    else if (t.name === 'rec-reason' || t.name === 'edit-reason') {
+      if (t.name === 'rec-reason') ui.rec.reason = v;
+      var box = $('.other-reason', t.form);
+      box.hidden = v !== 'other';
+      clearErrors(t.form);
+      if (v === 'other') $('input', box).focus();
+    }
+    else if (t.name === 'history-branch') {
+      ui.history = { branchId: v, limit: HISTORY_PAGE };
+      renderHistory();
+      $('input[name="history-branch"]:checked').focus({ preventScroll: true });
+    }
+    else if (t.name === 'opt-kind') { openAddOption(t.form.dataset.id, v); $('input[name="opt-kind"]:checked').focus(); }
+  });
+
+  function picked(form, name) { var el = $('input[name="' + name + '"]:checked', form); return el ? el.value : ''; }
+
+  document.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var form = ev.target, res;
+    if (form.id === 'start-form' || form.id === 'session-form') {
+      res = setSession(picked(form, 'employee'), picked(form, 'branch'));
+      if (!res.ok) { showError(form, res); return; }
+      if (ui.rec) ui.rec.branchId = session.branchId;
+      closeDialog(); render(); window.scrollTo(0, 0);
+    } else if (form.id === 'record-form') {
+      submitRecord(form);
+    } else if (form.id === 'edit-form') {
+      res = editMovement(form.dataset.id, { qty: $('#edit-qty').value, reason: picked(form, 'edit-reason'),
+        reasonText: $('#edit-reasonText') ? $('#edit-reasonText').value : '', note: $('#edit-note').value });
+      if (!res.ok) { showError(form, res); return; }
+      closeDialog(); render(); toast('แก้ไขแล้ว ' + branchName(res.movement.branchId) + ' คงเหลือ ' + num(res.balance) + ' ชิ้น');
+    } else if (form.id === 'product-form') {
+      res = addProduct({ name: $('#np-name').value, category: $('#np-category').value, colors: $('#np-colors').value, sizes: $('#np-sizes').value });
+      if (!res.ok) { showError(form, res); return; }
+      ui.stock = { q: res.product.name, category: '', color: '', size: '' };
+      closeDialog(); render(); toast('เพิ่ม ' + res.product.name + ' แล้ว ' + num(res.product.variants.length) + ' แบบ');
+    } else if (form.id === 'option-form') {
+      res = addOption(form.dataset.id, form.dataset.kind, $('#opt-value').value,
+        $all('input[name="opt-pair"]:checked', form).map(function (x) { return x.value; }));
+      if (!res.ok) { showError(form, res); return; }
+      closeDialog(); render(); toast('เพิ่มให้ ' + res.product.name + ' แล้ว ' + num(res.added) + ' แบบ');
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    closeDialog();
+    ui.view = currentHashView();
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  // อีกแท็บบันทึกข้อมูล: ปรับยอดตาม แต่ไม่ล้างฟอร์มที่กำลังกรอก
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== STORE_KEY || !ev.newValue) return;
+    var s = readStore();
+    if (!s) return;
+    state = s;
+    if (!session) return;
+    if (ui.view === 'record') renderRecBalance(); else render();
+    if (dlg.open) renderEditBalance();
+  });
+
+  /* ---------- เริ่ม ---------- */
+
+  state = readStore();
+  if (!state) { state = DATA.build(); writeStore(state); }
+  loadSession();
+  ui.view = currentHashView();
+  render();
+  if (loadWarning) toast(loadWarning);
+
+  // ใช้ตรวจ AC จากคอนโซลหรือสคริปต์ทดสอบ ทุกฟังก์ชันผ่านกติกาเดียวกับหน้าจอ
+  window.TLK = {
+    getState: function () { return clone(state); },
+    stock: function (variantId, branchId) { return stockOf(state, variantId, branchId); },
+    recordMovement: recordMovement,
+    editMovement: editMovement,
+    addProduct: addProduct,
+    addOption: addOption,
+    parseQty: parseQty
+  };
+})();
+</script>
+</body>
+</html>
