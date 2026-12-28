@@ -145,20 +145,42 @@ form fieldset .error, .field .error { margin-top: 6px; }
 .start h1 { margin-top: -14px; margin-bottom: 8px; font-size: 26px; }
 
 /* สต็อก */
+.chips { margin-bottom: 12px; }
+.chip-set { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; display: block; max-width: 100%; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span, .chip-add {
+  display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 52px; min-height: 44px; padding: 4px 14px; font-size: 15px;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 22px; overflow-wrap: anywhere;
+}
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip-add { border-style: dashed; color: var(--accent); font-weight: 600; }
+.chip-add .icon { width: 18px; height: 18px; }
 .filters { display: grid; gap: 10px; margin-bottom: 16px; }
 .search { position: relative; display: block; }
 .search .icon { position: absolute; left: 12px; top: 13px; color: var(--muted); }
 .search input { padding-left: 42px !important; }
-.selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .selects span { display: block; font-size: 14px; color: var(--muted); }
 .selects select { padding-left: 10px; padding-right: 26px; background-position: right 4px center; font-size: 16px; }
+.cat + .cat { margin-top: 24px; }
+.cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; padding: 0 2px; }
+.cat-head h2 { font-size: 18px; min-width: 0; overflow-wrap: anywhere; }
+.cat-head p { flex: none; font-size: 15px; color: var(--muted); }
+.cat-head b { color: var(--ink); font-size: 17px; font-variant-numeric: tabular-nums; }
 .groups { display: grid; gap: 12px; align-items: start; }
 .group { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
 .group-head { display: flex; align-items: center; gap: 10px; padding: 8px 14px; min-height: 60px; }
 .group-head > .icon { color: var(--muted); }
 .group-head > div { flex: 1; min-width: 0; }
-.group-head h2 { overflow-wrap: anywhere; }
+.group-head h3 { margin: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .group-head p { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.thumb { flex: none; width: 56px; height: 56px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); overflow: hidden; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tools { display: flex; flex: none; gap: 12px; }
+.tools .link { padding: 0 4px; }
+.group .tools { justify-content: space-between; padding: 0 10px; border-top: 1px solid var(--line); }
 .row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px;
   background: none; border: 0; border-top: 1px solid var(--line); text-align: left;
@@ -185,8 +207,13 @@ form fieldset .error, .field .error { margin-top: 6px; }
 .summary small { display: block; line-height: 1.4; }
 .summary tbody th { font-size: 15px; line-height: 1.45; }
 .summary .grand th, .summary .grand td { background: var(--accent-soft); font-weight: 600; }
+.summary .cat-total th, .summary .cat-total td { padding-top: 12px; padding-bottom: 12px; background: #e7ebea; border-top: 1px solid var(--line-strong); font-weight: 700; }
+.summary .cat-total th { font-size: 16px; }
 .summary .prow th { padding: 0 12px; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 600; }
-.summary .prow div { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 8px; }
+.summary .prow th > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 48px; column-gap: 12px; }
+.pname { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px 0; }
+.pname .icon { color: var(--muted); }
+.summary .thumb { width: 44px; height: 44px; }
 .summary tbody tr + tr:not(:nth-child(2)) > * { border-top: 1px solid var(--line); }
 
 /* ประวัติ */
@@ -222,6 +249,24 @@ dialog .sub + form { margin-top: 14px; }
 .branch-stock .here { background: var(--accent-soft); }
 .recent li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 
+.photo { display: grid; place-items: center; background: var(--bg); border-radius: var(--radius); overflow: hidden; }
+.photo img { display: block; max-width: 100%; width: auto; height: auto; max-height: 46vh; }
+.photo.none { min-height: 120px; padding: 20px; align-content: center; gap: 6px; color: var(--muted); font-size: 15px; }
+.photo.none .icon { width: 44px; height: 44px; }
+#photo-note { margin-top: 6px; }
+#photo-note:empty { display: none; }
+.file { position: relative; }
+.file input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.photo-actions { margin-top: 10px; }
+#product-view > .error { margin-top: 8px; }
+#product-view > .btn.block { margin-top: 10px; }
+#product-view > form { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+#product-view > .sub { margin-top: 12px; }
+#product-view form .actions { margin-top: 0; }
+.photo-draft { display: flex; align-items: center; gap: 12px; }
+.photo-draft img { width: 88px; height: 88px; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); }
+
 #toast {
   position: fixed; z-index: 10; left: 16px; right: 16px; top: 68px; max-width: 480px; pointer-events: none; margin: 0 auto;
   padding: 12px 16px; border-radius: var(--radius); background: var(--ink); color: #fff; font-size: 15px; opacity: 0; visibility: hidden;
@@ -246,7 +291,7 @@ dialog .sub + form { margin-top: 14px; }
   .nav a[aria-current] { background: var(--accent-soft); }
   #main { grid-column: 2; grid-row: 1 / 3; padding: 28px 32px 48px; }
   h1 { font-size: 26px; }
-  .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; }
+  .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
   .groups { grid-template-columns: 1fr 1fr; }
   .summary thead th { top: 0; font-size: 15px; }
   .summary th, .summary td { padding: 9px 16px; }
@@ -453,6 +498,17 @@ dialog .sub + form { margin-top: 14px; }
     return null;
   }
 
+  function findProduct(s, id) { return s.products.find(function (p) { return p.id === id; }) || null; }
+
+  // หมวดหมู่ที่ Manager เพิ่มเก็บใน customCategories ข้อมูลรุ่นก่อนไม่มีช่องนี้ จึงอ่านได้เลยโดยไม่ต้องแปลง
+  // "อื่นๆ" อยู่ท้ายเสมอ และหมวดหมู่ที่ติดมากับสินค้าแต่ไม่อยู่ในรายการ ต้องไม่ทำให้สินค้าหายจากหน้าจอ
+  var LAST_CATEGORY = 'อื่นๆ';
+  function categories(s) {
+    var custom = Array.isArray(s.customCategories) ? s.customCategories.filter(function (c) { return typeof c === 'string' && c; }) : [];
+    var all = DATA.categories.concat(custom, s.products.map(function (p) { return p.category; }));
+    return uniq(all.filter(function (c) { return c !== LAST_CATEGORY; })).concat(LAST_CATEGORY);
+  }
+
   function signed(m) { return m.type === 'in' ? m.qty : -m.qty; }
 
   // ยอดคงเหลือคำนวณจากรายการทั้งหมดเสมอ ไม่เก็บตัวเลขยอดแยกไว้
@@ -583,6 +639,40 @@ dialog .sub + form { margin-top: 14px; }
   }
 
   var MANAGER_ONLY = 'เฉพาะ Manager เท่านั้นที่เพิ่มสินค้า สี หรือขนาดได้';
+  var MANAGER_ONLY_CATEGORY = 'เฉพาะ Manager เท่านั้นที่เพิ่มหรือย้ายหมวดหมู่ได้';
+  var MANAGER_ONLY_PHOTO = 'เฉพาะ Manager เท่านั้นที่เพิ่ม เปลี่ยน หรือลบรูปได้';
+  var MAX_CATEGORY = 40;
+
+  // เทียบชื่อหมวดหมู่โดยไม่สนช่องว่างและอักขระที่มองไม่เห็น "อื่น ๆ" จึงซ้ำกับ "อื่นๆ"
+  function categoryKey(t) { return String(t).normalize('NFKC').replace(/[\s\u200B-\u200D\u2060\uFEFF]/g, '').toLowerCase(); }
+
+  function addCategory(name) {
+    if (!isManager()) return fail('form', MANAGER_ONLY_CATEGORY);
+    return commit(function (s) {
+      var c = clean(name), key = categoryKey(c);
+      if (!key) return fail('category', 'กรอกชื่อหมวดหมู่');
+      if (c.length > MAX_CATEGORY) return fail('category', 'ชื่อหมวดหมู่ยาวได้ไม่เกิน ' + MAX_CATEGORY + ' ตัวอักษร');
+      if (key === categoryKey('ทั้งหมด')) return fail('category', 'ใช้ชื่อ "ทั้งหมด" ไม่ได้ เพราะเป็นปุ่มแสดงทุกหมวดหมู่');
+      var dup = categories(s).find(function (x) { return categoryKey(x) === key; });
+      if (dup) return fail('category', 'มีหมวดหมู่ "' + dup + '" อยู่แล้ว');
+      if (!Array.isArray(s.customCategories)) s.customCategories = [];
+      s.customCategories.push(c);
+      return { ok: true, category: c };
+    });
+  }
+
+  // เปลี่ยนเฉพาะ category ของสินค้า รายการเข้าออกอ้างอิงด้วย variantId จึงไม่ถูกแตะ
+  function moveProduct(productId, category) {
+    if (!isManager()) return fail('form', MANAGER_ONLY_CATEGORY);
+    return commit(function (s) {
+      var p = findProduct(s, productId);
+      if (!p) return fail('category', 'ไม่พบสินค้านี้');
+      if (categories(s).indexOf(category) < 0) return fail('category', 'เลือกหมวดหมู่');
+      if (p.category === category) return fail('category', 'สินค้านี้อยู่ในหมวดหมู่นี้อยู่แล้ว');
+      p.category = category;
+      return { ok: true, product: p };
+    });
+  }
 
   function addProduct(input) {
     if (!isManager()) return fail('form', MANAGER_ONLY);
@@ -592,7 +682,7 @@ dialog .sub + form { margin-top: 14px; }
       if (s.products.some(function (p) { return same(p.name, name); })) {
         return fail('name', 'มีสินค้าชื่อนี้แล้ว ถ้าต้องการเพิ่มสีหรือขนาด ให้กดที่สินค้าเดิม');
       }
-      if (DATA.categories.indexOf(input.category) < 0) return fail('category', 'เลือกหมวดหมู่');
+      if (categories(s).indexOf(input.category) < 0) return fail('category', 'เลือกหมวดหมู่');
       var colors = splitList(input.colors), sizes = splitList(input.sizes);
       if (!colors.length) return fail('colors', 'กรอกอย่างน้อย 1 สี');
       if (!sizes.length) return fail('sizes', 'กรอกอย่างน้อย 1 ขนาด');
@@ -633,11 +723,167 @@ dialog .sub + form { margin-top: 14px; }
     });
   }
 
+  // ลบรูปและเขียนข้อมูลตัวอย่างใน transaction เดียว ถ้าอย่างใดอย่างหนึ่งไม่สำเร็จ ของเดิมต้องอยู่ครบทั้งคู่
   function resetData() {
-    var s = DATA.build();
-    if (!writeStore(s)) return fail('form', 'รีเซ็ตไม่สำเร็จ เบราว์เซอร์ไม่อนุญาตให้เก็บข้อมูล');
-    state = s;
-    return { ok: true };
+    var s = DATA.build(), wrote = false;
+    var failed = fail('form', 'รีเซ็ตไม่สำเร็จ เบราว์เซอร์ไม่อนุญาตให้เก็บข้อมูล');
+    function done() { state = s; return { ok: true }; }
+    return openPhotoDb().then(function () {
+      var before = null;
+      try { before = localStorage.getItem(STORE_KEY); } catch (e) { /* writeStore จะแจ้งเอง */ }
+      return photoTx('readwrite', function (store, tx) {
+        store.clear().onsuccess = function () {
+          wrote = writeStore(s);
+          if (!wrote) tx.abort();
+        };
+      }).then(function () {
+        setPhotos([]);
+        tellOtherTabs();
+        return done();
+      }, function () {
+        if (!wrote) return fail('form', 'รีเซ็ตไม่สำเร็จ ข้อมูลและรูปเดิมยังอยู่ครบ ลองใหม่อีกครั้ง');
+        try { if (before !== null) localStorage.setItem(STORE_KEY, before); } catch (e) { /* คืนค่าเดิมไม่ได้ */ }
+        return fail('form', 'รีเซ็ตไม่สำเร็จ เพราะลบรูปในเครื่องไม่ได้ ลองใหม่อีกครั้ง');
+      });
+    }, function () {
+      // เปิดที่เก็บรูปไม่ได้ จึงไม่มีรูปแสดงอยู่ รีเซ็ตสต็อกต่อได้
+      return writeStore(s) ? done() : failed;
+    });
+  }
+
+  /* ---------- รูปสินค้า (IndexedDB) ---------- */
+
+  var PHOTO_DB = 'tlk-photos-v1';
+  var PHOTO_STORE = 'photos';
+  var PHOTO_MAX = 800;
+  var PHOTO_QUALITY = 0.82;
+  var photos = {};
+  var photoDb = null;
+
+  function openPhotoDb() {
+    if (photoDb) return photoDb;
+    var opening = new Promise(function (ok, no) {
+      var late = false;
+      var timer = setTimeout(function () { late = true; no(new Error('timeout')); }, 8000);
+      var req = window.indexedDB.open(PHOTO_DB, 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore(PHOTO_STORE, { keyPath: 'productId' }); };
+      req.onerror = function () { clearTimeout(timer); no(req.error); };
+      req.onsuccess = function () {
+        var db = req.result;
+        clearTimeout(timer);
+        if (late) { db.close(); return; }
+        db.onversionchange = function () { db.close(); photoDb = null; };
+        db.onclose = function () { photoDb = null; };
+        ok(db);
+      };
+    });
+    photoDb = opening;
+    opening.catch(function () { if (photoDb === opening) photoDb = null; }); // ครั้งหน้าลองเปิดใหม่ได้
+    return opening;
+  }
+
+  // สำเร็จเมื่อ transaction ปิดแล้วเท่านั้น ไม่ใช่แค่คำสั่งผ่าน
+  function photoTx(mode, work) {
+    return openPhotoDb().then(function (db) {
+      return new Promise(function (ok, no) {
+        var tx = db.transaction(PHOTO_STORE, mode), req;
+        tx.oncomplete = function () { ok(req ? req.result : undefined); };
+        tx.onabort = function () { no(tx.error || new Error('aborted')); }; // ตอน onerror ยังไม่มี tx.error จึงรอ onabort
+        try { req = work(tx.objectStore(PHOTO_STORE), tx); } catch (e) { no(e); try { tx.abort(); } catch (x) { /* ปิดไปแล้ว */ } }
+      });
+    });
+  }
+
+  function setPhotos(records) {
+    Object.keys(photos).forEach(function (id) { URL.revokeObjectURL(photos[id].url); });
+    photos = {};
+    records.forEach(showPhoto);
+  }
+  function showPhoto(rec) {
+    if (photos[rec.productId]) URL.revokeObjectURL(photos[rec.productId].url);
+    photos[rec.productId] = { name: rec.productName, width: rec.width, height: rec.height, bytes: rec.data.byteLength, type: rec.type,
+      url: URL.createObjectURL(new Blob([rec.data], { type: rec.type })) };
+  }
+  // id สินค้าเริ่มนับใหม่หลังรีเซ็ต จึงเทียบชื่อด้วย กันรูปค้างไปโผล่กับสินค้าอื่น
+  function photoOf(p) { var x = photos[p.id]; return x && x.name === p.name ? x : null; }
+
+  function loadPhotos() {
+    return photoTx('readonly', function (store) { return store.getAll(); }).then(function (list) {
+      setPhotos(list.filter(function (r) { return r && r.data && r.data.byteLength; }));
+      return true;
+    }, function () { return false; });
+  }
+
+  var photoChannel = null;
+  try { photoChannel = new BroadcastChannel(PHOTO_DB); } catch (e) { /* ไม่มีก็ใช้ได้ แค่แท็บอื่นต้องรีเฟรช */ }
+  if (photoChannel) photoChannel.onmessage = function () { loadPhotos().then(renderLists); };
+  function tellOtherTabs() { if (photoChannel) photoChannel.postMessage('changed'); }
+
+  function photoStoreError(e) {
+    return fail('photo', e && e.name === 'QuotaExceededError'
+      ? 'เก็บรูปไม่ได้ พื้นที่ในเครื่องเต็ม ลบรูปสินค้าอื่นหรือไฟล์ในเครื่องก่อน แล้วลองใหม่'
+      : 'เก็บรูปในเบราว์เซอร์นี้ไม่ได้ อาจเปิดโหมดส่วนตัวอยู่ สต็อกยังใช้ได้ตามปกติ');
+  }
+
+  // ตรวจไฟล์ แล้วย่อเป็น JPEG ด้านยาวไม่เกิน PHOTO_MAX คืน { ok, photo } หรือ error
+  function preparePhoto(file) {
+    if (!(file instanceof Blob) || !file.size) return Promise.resolve(fail('photo', 'ไฟล์นี้ว่างหรืออ่านไม่ได้ เลือกรูปใหม่'));
+    if (file.type && !/^image\//.test(file.type)) return Promise.resolve(fail('photo', 'ไฟล์นี้ไม่ใช่รูปภาพ เลือกไฟล์ JPG หรือ PNG'));
+    var broken = fail('photo', 'เปิดรูปนี้ไม่ได้ ไฟล์อาจเสียหรือเป็นชนิดที่เบราว์เซอร์นี้ไม่รองรับ ลองใช้ JPG หรือ PNG');
+    var src = URL.createObjectURL(file);
+    return new Promise(function (ok, no) {
+      var img = new Image();
+      img.onload = function () { ok(img); };
+      img.onerror = no;
+      img.src = src;
+    }).then(function (img) {
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return broken;
+      var k = Math.min(1, PHOTO_MAX / Math.max(w, h));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(w * k));
+      canvas.height = Math.max(1, Math.round(h * k));
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; // JPEG ไม่มีพื้นใส
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return new Promise(function (ok) { canvas.toBlob(ok, 'image/jpeg', PHOTO_QUALITY); }).then(function (blob) {
+        if (!blob) return broken;
+        return new Response(blob).arrayBuffer().then(function (data) {
+          return { ok: true, photo: { data: data, type: blob.type, width: canvas.width, height: canvas.height } };
+        });
+      });
+    }).catch(function () { return broken; }).then(function (res) { URL.revokeObjectURL(src); return res; });
+  }
+
+  function storePhoto(productId, photo) {
+    if (!isManager()) return Promise.resolve(fail('photo', MANAGER_ONLY_PHOTO));
+    var p = findProduct(readStore() || state, productId);
+    if (!p) return Promise.resolve(fail('photo', 'ไม่พบสินค้านี้'));
+    var rec = { productId: p.id, productName: p.name, type: photo.type, width: photo.width, height: photo.height,
+      data: photo.data, at: new Date().toISOString(), by: session.employeeId };
+    // ขอให้เบราว์เซอร์ไม่ลบรูปเองเมื่อพื้นที่เหลือน้อย ไม่ได้ก็เก็บแบบปกติ
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) { /* ไม่รองรับ */ }
+    return photoTx('readwrite', function (store) { return store.put(rec); }).then(function () {
+      showPhoto(rec);
+      tellOtherTabs();
+      return { ok: true, product: p };
+    }, photoStoreError);
+  }
+
+  function setPhoto(productId, file) {
+    if (!isManager()) return Promise.resolve(fail('photo', MANAGER_ONLY_PHOTO));
+    return preparePhoto(file).then(function (res) { return res.ok ? storePhoto(productId, res.photo) : res; });
+  }
+
+  function removePhoto(productId) {
+    if (!isManager()) return Promise.resolve(fail('photo', MANAGER_ONLY_PHOTO));
+    return photoTx('readwrite', function (store) { store.delete(productId); }).then(function () {
+      if (photos[productId]) URL.revokeObjectURL(photos[productId].url);
+      delete photos[productId];
+      tellOtherTabs();
+      return { ok: true };
+    }, function () { return fail('photo', 'ลบรูปไม่สำเร็จ รูปเดิมยังอยู่ ลองใหม่อีกครั้ง'); });
   }
 
   function setSession(employeeId, branchId) {
@@ -690,6 +936,9 @@ dialog .sub + form { margin-top: 14px; }
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     chevron: '<path d="M7 10l5 5 5-5"/>',
     search: '<circle cx="11" cy="11" r="6"/><path d="M15.500 15.500L20 20"/>',
+    camera: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.200"/>',
+    image: '<path d="M4 5h16v14H4zM4 16l4.500-4.500L13 16l3-3 4 4"/><circle cx="15.500" cy="9" r="1.300"/>',
+    trash: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l1 12.500h8L17 7"/>',
     edit: '<path d="M5 19l1-4L15.500 5.500l3 3L9 18z"/>',
     'โต๊ะ': '<path d="M3 8h18M5.500 8v11M18.500 8v11"/>',
     'ตู้': '<path d="M5 4h14v15H5zM12 4v15M10 11v2M14 11v2M7 19v1.500M17 19v1.500"/>',
@@ -701,6 +950,9 @@ dialog .sub + form { margin-top: 14px; }
   function icon(name) {
     return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS['อื่นๆ']) + '</svg>';
   }
+
+  // ชื่อหมวดหมู่ที่ผู้ใช้ตั้งเองอาจไปตรงกับชื่อไอคอนของปุ่ม จึงใช้ไอคอนเฉพาะกับหมวดหมู่ตั้งต้น
+  function categoryIcon(c) { return icon(DATA.categories.indexOf(c) >= 0 ? c : LAST_CATEGORY); }
 
   function options(list, selected, placeholder) {
     var h = placeholder === undefined ? '' : '<option value="">' + esc(placeholder) + '</option>';
@@ -828,12 +1080,36 @@ dialog .sub + form { margin-top: 14px; }
   function addProductButton() {
     return isManager() ? '<button class="btn" type="button" data-act="add-product">' + icon('plus') + 'เพิ่มสินค้า</button>' : '';
   }
-  function addOptionButton(p) {
-    return isManager() ? '<button class="link" type="button" data-act="add-option" data-id="' + esc(p.id) +
-      '" aria-label="เพิ่มสีหรือขนาดให้ ' + esc(p.name) + '">เพิ่มสี/ขนาด</button>' : '';
+  function productButtons(p) {
+    if (!isManager()) return '';
+    return '<div class="tools"><button class="link" type="button" data-act="product" data-id="' + esc(p.id) +
+      '" aria-label="แก้รูปหรือหมวดหมู่ของ ' + esc(p.name) + '">รูป/หมวดหมู่</button>' +
+      '<button class="link" type="button" data-act="add-option" data-id="' + esc(p.id) +
+      '" aria-label="เพิ่มสีหรือขนาดให้ ' + esc(p.name) + '">เพิ่มสี/ขนาด</button></div>';
   }
-  function groupHead(p) {
-    return '<div class="group-head">' + icon(p.category) + '<div><h2>' + esc(p.name) + '</h2><p>' + esc(p.category) + '</p></div>' + addOptionButton(p) + '</div>';
+  function thumb(p) {
+    var x = photoOf(p);
+    return x ? '<button class="thumb" type="button" data-act="product" data-id="' + esc(p.id) + '" aria-label="ดูรูป ' + esc(p.name) + '">' +
+      '<img src="' + x.url + '" alt=""></button>' : categoryIcon(p.category);
+  }
+  function groupHead(p, sub) {
+    return '<div class="group-head">' + thumb(p) + '<div><h3>' + esc(p.name) + '</h3><p>' + esc(sub) + '</p></div></div>' + productButtons(p);
+  }
+  function categoryChips(name, selected) {
+    return '<div class="chips"><div class="chip-set" role="radiogroup" aria-label="กรองตามหมวดหมู่">' +
+      [''].concat(categories(state)).map(function (c) {
+        return '<label class="chip"><input type="radio" name="' + name + '" value="' + esc(c) + '"' + (c === selected ? ' checked' : '') + '><span>' + esc(c || 'ทั้งหมด') + '</span></label>';
+      }).join('') + (isManager() ? '<button class="chip-add" type="button" data-act="add-category">' + icon('plus') + 'เพิ่มหมวดหมู่</button>' : '') + '</div></div>';
+  }
+  function emptyList(clearAct, f) {
+    var bare = f.category && !clean(f.q) && !f.color && !f.size;
+    return '<div class="empty"><p>' + (bare ? 'ยังไม่มีสินค้าในหมวดหมู่นี้' : 'ไม่พบสินค้าที่ตรงกับที่ค้นหา') + '</p>' +
+      '<button class="btn" type="button" data-act="' + clearAct + '">ล้างตัวกรอง</button></div>';
+  }
+  // วาดเฉพาะรายการ ช่องค้นหาที่กำลังพิมพ์จึงไม่เสีย focus
+  function renderLists() {
+    if (!session) return;
+    if (ui.view === 'stock') renderStockList(); else if (ui.view === 'summary') renderSummaryList();
   }
   function matches(p, q) { return !clean(q) || p.name.toLowerCase().indexOf(clean(q).toLowerCase()) >= 0; }
 
@@ -855,44 +1131,51 @@ dialog .sub + form { margin-top: 14px; }
     var cat = branchCatalog(session.branchId);
     var all = [].concat.apply([], cat.map(function (g) { return g.variants; }));
     var f = ui.stock;
-    var cats = DATA.categories.filter(function (c) { return cat.some(function (g) { return g.product.category === c; }); });
     var colors = uniq(all.map(function (v) { return v.color; })), sizes = uniq(all.map(function (v) { return v.size; }));
-    if (cats.indexOf(f.category) < 0) f.category = '';
+    if (categories(state).indexOf(f.category) < 0) f.category = '';
     if (colors.indexOf(f.color) < 0) f.color = '';
     if (sizes.indexOf(f.size) < 0) f.size = '';
     $('#main').innerHTML = pageHead('สต็อก' + branchName(session.branchId), ' ', addProductButton()) +
-      '<div class="filters">' + searchBox('stock-q', f.q) + '<div class="selects">' +
-      '<label><span>หมวดหมู่</span><select id="stock-category">' + options(cats, f.category, 'ทั้งหมด') + '</select></label>' +
+      categoryChips('stock-category', f.category) + '<div class="filters">' + searchBox('stock-q', f.q) + '<div class="selects">' +
       '<label><span>สี</span><select id="stock-color">' + options(colors, f.color, 'ทั้งหมด') + '</select></label>' +
       '<label><span>ขนาด</span><select id="stock-size">' + options(sizes, f.size, 'ทั้งหมด') + '</select></label></div></div>' +
-      '<div id="stock-list" class="groups"></div>';
+      '<div id="stock-list"></div>';
     renderStockList();
   }
 
   function renderStockList() {
     var f = ui.stock, bal = balances(state), pieces = 0, count = 0;
-    var html = branchCatalog(session.branchId).filter(function (g) {
-      return matches(g.product, f.q) && (!f.category || g.product.category === f.category);
-    }).map(function (g) {
-      var vs = g.variants.filter(function (v) { return (!f.color || v.color === f.color) && (!f.size || v.size === f.size); });
-      if (!vs.length) return '';
-      return '<section class="group">' + groupHead(g.product) + '<ul>' + vs.map(function (v) {
-        var n = bal[v.id + '|' + session.branchId] || 0;
-        pieces += n; count += 1;
-        return '<li><button class="row" type="button" data-act="variant" data-id="' + esc(v.id) + '"><span class="vname">' + esc(v.color) +
-          '<small>' + esc(v.size) + '</small></span><span class="qty' + (n ? '' : ' zero') + '"><b>' + num(n) + '</b> ชิ้น</span></button></li>';
-      }).join('') + '</ul></section>';
+    var here = branchCatalog(session.branchId).filter(function (g) { return matches(g.product, f.q); });
+    var html = categories(state).filter(function (c) { return !f.category || c === f.category; }).map(function (c) {
+      var catPieces = 0, catCount = 0;
+      var body = here.filter(function (g) { return g.product.category === c; }).map(function (g) {
+        var vs = g.variants.filter(function (v) { return (!f.color || v.color === f.color) && (!f.size || v.size === f.size); });
+        if (!vs.length) return '';
+        var sum = 0;
+        var rows = vs.map(function (v) {
+          var n = bal[v.id + '|' + session.branchId] || 0;
+          sum += n;
+          return '<li><button class="row" type="button" data-act="variant" data-id="' + esc(v.id) + '"><span class="vname">' + esc(v.color) +
+            '<small>' + esc(v.size) + '</small></span><span class="qty' + (n ? '' : ' zero') + '"><b>' + num(n) + '</b> ชิ้น</span></button></li>';
+        }).join('');
+        catPieces += sum; catCount += vs.length;
+        return '<section class="group" data-product="' + esc(g.product.id) + '">' + groupHead(g.product, 'รวม ' + num(sum) + ' ชิ้น') + '<ul>' + rows + '</ul></section>';
+      }).join('');
+      if (!body) return '';
+      pieces += catPieces; count += catCount;
+      return '<section class="cat" data-category="' + esc(c) + '"><div class="cat-head"><h2>' + esc(c) + '</h2><p>' + num(catCount) + ' แบบ · <b>' + num(catPieces) + '</b> ชิ้น</p></div>' +
+        '<div class="groups">' + body + '</div></section>';
     }).join('');
-    setHTML('#stock-list', html || '<div class="empty"><p>ไม่พบสินค้าที่ตรงกับที่ค้นหา</p><button class="btn" type="button" data-act="clear-stock">ล้างตัวกรอง</button></div>');
+    setHTML('#stock-list', html || emptyList('clear-stock', f));
     setHTML('#page-sub', num(count) + ' แบบ รวม ' + num(pieces) + ' ชิ้น');
   }
 
   /* ---------- หน้าสรุป ---------- */
 
   function renderSummary() {
-    $('#main').innerHTML = pageHead('สรุปทั้ง 3 สาขา', ' ') +
-      '<div class="filters inline">' + searchBox('summary-q', ui.summary.q) +
-      '<label class="grow"><span class="sr">หมวดหมู่</span><select id="summary-category">' + options(DATA.categories, ui.summary.category, 'ทุกหมวดหมู่') + '</select></label></div>' +
+    if (categories(state).indexOf(ui.summary.category) < 0) ui.summary.category = '';
+    $('#main').innerHTML = pageHead('สรุปทั้ง 3 สาขา', ' ') + categoryChips('summary-category', ui.summary.category) +
+      '<div class="filters">' + searchBox('summary-q', ui.summary.q) + '</div>' +
       '<div id="summary-list"></div>';
     renderSummaryList();
   }
@@ -904,22 +1187,27 @@ dialog .sub + form { margin-top: 14px; }
       return ns.map(function (n) { return '<td class="' + (n ? '' : 'zero') + '">' + num(n) + '</td>'; }).join('') +
         '<td class="sum">' + num(ns.reduce(function (a, b) { return a + b; }, 0)) + '</td>';
     }
-    var body = state.products.filter(function (p) {
-      return matches(p, f.q) && (!f.category || p.category === f.category);
-    }).map(function (p) {
-      return '<tbody><tr class="prow"><th colspan="5" scope="rowgroup"><div><span>' + esc(p.name) + '</span>' + addOptionButton(p) + '</div></th></tr>' +
-        p.variants.map(function (v) {
-          var ns = DATA.branches.map(function (b, i) {
-            var n = bal[v.id + '|' + b.id] || 0;
-            totals[i] += n;
-            return n;
-          });
-          count += 1;
-          return '<tr data-variant="' + esc(v.id) + '"><th scope="row">' + esc(v.color) + '<small>' + esc(v.size) + '</small></th>' + cells(ns) + '</tr>';
-        }).join('') + '</tbody>';
+    var body = categories(state).filter(function (c) { return !f.category || c === f.category; }).map(function (c) {
+      var products = state.products.filter(function (p) { return p.category === c && matches(p, f.q); });
+      if (!products.length) return '';
+      var sums = DATA.branches.map(function () { return 0; });
+      var rows = products.map(function (p) {
+        return '<tbody data-product="' + esc(p.id) + '"><tr class="prow"><th colspan="5" scope="rowgroup"><div><span class="pname">' + thumb(p) + '<span>' + esc(p.name) + '</span></span>' + productButtons(p) + '</div></th></tr>' +
+          p.variants.map(function (v) {
+            var ns = DATA.branches.map(function (b, i) {
+              var n = bal[v.id + '|' + b.id] || 0;
+              sums[i] += n;
+              return n;
+            });
+            count += 1;
+            return '<tr data-variant="' + esc(v.id) + '"><th scope="row">' + esc(v.color) + '<small>' + esc(v.size) + '</small></th>' + cells(ns) + '</tr>';
+          }).join('') + '</tbody>';
+      }).join('');
+      sums.forEach(function (n, i) { totals[i] += n; });
+      return '<tbody class="cat-total" data-category="' + esc(c) + '"><tr><th scope="row">' + esc(c) + '</th>' + cells(sums) + '</tr></tbody>' + rows;
     }).join('');
     if (!count) {
-      setHTML('#summary-list', '<div class="empty"><p>ไม่พบสินค้าที่ตรงกับที่ค้นหา</p><button class="btn" type="button" data-act="clear-summary">ล้างตัวกรอง</button></div>');
+      setHTML('#summary-list', emptyList('clear-summary', f));
       setHTML('#page-sub', '0 แบบ');
       return;
     }
@@ -1065,6 +1353,7 @@ dialog .sub + form { margin-top: 14px; }
     dlg.scrollTop = 0;
   }
   function closeDialog() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function () { setDraftPhoto(null); });
 
   function openSession() {
     openDialog('พนักงานและสาขา', '<form id="session-form" novalidate>' + sessionFields(session.employeeId, session.branchId) +
@@ -1074,7 +1363,7 @@ dialog .sub + form { margin-top: 14px; }
   }
 
   function openReset() {
-    openDialog('รีเซ็ตข้อมูลตัวอย่าง?', '<p>รายการเข้าออก การแก้ไข และสินค้าที่เพิ่มไว้ในเครื่องนี้จะถูกลบ แล้วกลับเป็นข้อมูลตัวอย่างชุดแรก เรียกคืนไม่ได้</p>' + errorSlot('form') +
+    openDialog('รีเซ็ตข้อมูลตัวอย่าง?', '<p>รายการเข้าออก การแก้ไข สินค้า หมวดหมู่ และรูปที่เพิ่มไว้ในเครื่องนี้จะถูกลบ แล้วกลับเป็นข้อมูลตัวอย่างชุดแรก เรียกคืนไม่ได้</p>' + errorSlot('form') +
       '<div class="actions"><button class="btn" type="button" data-act="close">ยกเลิก</button><button class="btn danger solid" type="button" data-act="reset">รีเซ็ตข้อมูล</button></div>');
   }
 
@@ -1116,13 +1405,99 @@ dialog .sub + form { margin-top: 14px; }
     setHTML('#edit-balance', balanceLine('คงเหลือตอนนี้', now, 'หลังแก้ไข', q.error ? null : now - signed(m) + (m.type === 'in' ? q.value : -q.value)));
   }
 
+  // ปุ่มถ่ายรูปเปิดกล้องบนมือถือ บนคอมพิวเตอร์จะเปิดหน้าต่างเลือกไฟล์แทน
+  function photoInputs(target) {
+    function one(attr, ic, label) {
+      return '<label class="btn file"><input type="file" accept="image/*"' + attr + ' data-photo="' + esc(target) + '">' + icon(ic) + '<span>' + label + '</span></label>';
+    }
+    return '<div class="actions photo-actions">' + one(' capture="environment"', 'camera', 'ถ่ายรูป') + one('', 'image', 'เลือกจากเครื่อง') + '</div>';
+  }
+
+  function openProduct(id, note) {
+    var p = findProduct(state, id);
+    if (!p) return;
+    var x = photoOf(p), manager = isManager();
+    openDialog(p.name, '<div id="product-view" data-id="' + esc(p.id) + '"><div class="photo' + (x ? '' : ' none') + '">' +
+      (x ? '<img src="' + x.url + '" width="' + x.width + '" height="' + x.height + '" alt="รูป ' + esc(p.name) + '">' : categoryIcon(p.category) + '<p>ยังไม่มีรูป</p>') + '</div>' +
+      '<p class="hint" id="photo-note" role="status">' + esc(note || '') + '</p>' +
+      (manager ? photoInputs(p.id) + errorSlot('photo') +
+        (x ? '<button class="btn danger block" type="button" data-act="ask-remove-photo" data-id="' + esc(p.id) + '">' + icon('trash') + 'ลบรูป</button>' : '') +
+        '<form id="move-form" data-id="' + esc(p.id) + '" novalidate><label class="field"><span>หมวดหมู่</span><select id="move-category" data-field="category">' +
+        options(categories(state), p.category) + '</select></label>' + errorSlot('category') + errorSlot('form') +
+        '<div class="actions"><button class="btn" type="button" data-act="add-category" data-id="' + esc(p.id) + '">' + icon('plus') + 'หมวดหมู่ใหม่</button>' +
+        '<button class="btn primary" type="submit">ย้ายหมวดหมู่</button></div></form>'
+        : '<p class="sub">หมวดหมู่: ' + esc(p.category) + '</p>') + '</div>');
+  }
+
+  function openRemovePhoto(id) {
+    var p = findProduct(state, id);
+    if (!p || !isManager()) return;
+    openDialog('ลบรูปนี้?', '<p>รูปของ ' + esc(p.name) + ' จะถูกลบออกจากเครื่องนี้ เรียกคืนไม่ได้ สต็อกและประวัติไม่เปลี่ยน</p>' + errorSlot('photo') + errorSlot('form') +
+      '<div class="actions"><button class="btn" type="button" data-act="product" data-id="' + esc(id) + '">ยกเลิก</button>' +
+      '<button class="btn danger solid" type="button" data-act="remove-photo" data-id="' + esc(id) + '">ลบรูป</button></div>');
+  }
+
+  // productId: เปิดมาจากกล่องของสินค้า เพิ่มเสร็จแล้วกลับไปที่เดิม
+  function openAddCategory(productId) {
+    if (!isManager()) { toast(MANAGER_ONLY_CATEGORY); return; }
+    openDialog('เพิ่มหมวดหมู่', '<form id="category-form" data-id="' + esc(productId || '') + '" novalidate>' +
+      '<label class="field"><span>ชื่อหมวดหมู่</span><input id="nc-name" data-field="category" maxlength="' + MAX_CATEGORY + '" autocomplete="off" placeholder="เช่น ที่นอน"></label>' + errorSlot('category') + errorSlot('form') +
+      '<button class="btn primary block" type="submit">เพิ่มหมวดหมู่</button></form>');
+    $('#nc-name').focus();
+  }
+
+  var draftPhoto = null; // รูปของสินค้าที่กำลังเพิ่ม: { busy } หรือ { photo, url }
+  function setDraftPhoto(next) {
+    if (draftPhoto && draftPhoto.url) URL.revokeObjectURL(draftPhoto.url);
+    draftPhoto = next;
+    setHTML('#np-photo', !next ? '' : next.busy ? '<p class="hint" role="status">กำลังเตรียมรูป...</p>'
+      : '<div class="photo-draft"><img src="' + next.url + '" alt="รูปที่เลือก"><button class="btn" type="button" data-act="drop-draft">ไม่ใช้รูปนี้</button></div>');
+  }
+
+  function pickDraftPhoto(input) {
+    var file = input.files[0], form = input.form, before = draftPhoto, job = { busy: true };
+    if (!file) return;
+    input.value = '';
+    clearErrors(form);
+    setDraftPhoto(job);
+    preparePhoto(file).then(function (res) {
+      if (draftPhoto !== job) return; // เลือกรูปใหม่หรือปิดฟอร์มไปแล้ว
+      if (res.ok) { setDraftPhoto({ photo: res.photo, url: URL.createObjectURL(new Blob([res.photo.data], { type: res.photo.type })) }); return; }
+      setDraftPhoto(before && before.photo ? { photo: before.photo, url: URL.createObjectURL(new Blob([before.photo.data], { type: before.photo.type })) } : null);
+      showError(form, res);
+    });
+  }
+
+  function productDialogOpen(id) { var el = dlg.open && $('#product-view', dlg); return !!el && el.dataset.id === id; }
+
+  function pickPhoto(input) {
+    var id = input.dataset.photo, file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    clearErrors(dlg);
+    var controls = $all('input[data-photo], button', $('#product-view'));
+    controls.forEach(function (e) { e.disabled = true; });
+    setHTML('#photo-note', 'กำลังเตรียมรูป...');
+    setPhoto(id, file).then(function (res) {
+      if (res.ok) renderLists();
+      if (productDialogOpen(id)) {
+        if (res.ok) { openProduct(id, 'บันทึกรูปแล้ว'); return; }
+        controls.forEach(function (e) { e.disabled = false; });
+        setHTML('#photo-note', '');
+        showError(dlg, res);
+      } else toast(res.ok ? 'บันทึกรูปแล้ว' : res.error);
+    });
+  }
+
   function openAddProduct() {
     if (!isManager()) { toast(MANAGER_ONLY); return; }
+    setDraftPhoto(null);
     openDialog('เพิ่มสินค้า', '<form id="product-form" novalidate>' +
       '<label class="field"><span>ชื่อสินค้า</span><input id="np-name" data-field="name" maxlength="80" autocomplete="off"></label>' + errorSlot('name') +
-      '<label class="field"><span>หมวดหมู่</span><select id="np-category" data-field="category">' + options(DATA.categories, '', 'เลือกหมวดหมู่') + '</select></label>' + errorSlot('category') +
+      '<label class="field"><span>หมวดหมู่</span><select id="np-category" data-field="category">' + options(categories(state), '', 'เลือกหมวดหมู่') + '</select></label>' + errorSlot('category') +
       '<label class="field"><span>สี</span><input id="np-colors" data-field="colors" maxlength="200" autocomplete="off" placeholder="เช่น สีขาว, สีโอ๊ค"></label>' + errorSlot('colors') +
       '<label class="field"><span>ขนาด</span><input id="np-sizes" data-field="sizes" maxlength="200" autocomplete="off" placeholder="เช่น 5 ฟุต, 6 ฟุต"></label>' + errorSlot('sizes') +
+      '<fieldset><legend>รูปสินค้า (ไม่บังคับ)</legend><div id="np-photo"></div>' + photoInputs('new') + errorSlot('photo') + '</fieldset>' +
       '<p class="hint" id="np-count">มีหลายสีหรือหลายขนาด ให้คั่นด้วยจุลภาค (,)</p>' + errorSlot('form') +
       '<button class="btn primary block" type="submit">เพิ่มสินค้า</button></form>');
   }
@@ -1150,15 +1525,28 @@ dialog .sub + form { margin-top: 14px; }
     session: openSession,
     close: closeDialog,
     'ask-reset': openReset,
-    reset: function () {
-      var res = resetData();
-      if (!res.ok) { showError(dlg, res); return; }
-      ui.rec = null;
-      ui.stock = { q: '', category: '', color: '', size: '' };
-      ui.summary = { q: '', category: '' };
-      ui.history = { branchId: '', limit: HISTORY_PAGE };
-      closeDialog(); render(); toast('กลับเป็นข้อมูลตัวอย่างแล้ว');
+    reset: function (el) {
+      el.disabled = true;
+      resetData().then(function (res) {
+        if (!res.ok) { el.disabled = false; showError(dlg, res); return; }
+        ui.rec = null;
+        ui.stock = { q: '', category: '', color: '', size: '' };
+        ui.summary = { q: '', category: '' };
+        ui.history = { branchId: '', limit: HISTORY_PAGE };
+        closeDialog(); render(); toast('กลับเป็นข้อมูลตัวอย่างแล้ว');
+      });
     },
+    product: function (el) { openProduct(el.dataset.id); },
+    'ask-remove-photo': function (el) { openRemovePhoto(el.dataset.id); },
+    'remove-photo': function (el) {
+      el.disabled = true;
+      removePhoto(el.dataset.id).then(function (res) {
+        if (!res.ok) { el.disabled = false; showError(dlg, res); return; }
+        closeDialog(); renderLists(); toast('ลบรูปแล้ว');
+      });
+    },
+    'drop-draft': function () { setDraftPhoto(null); },
+    'add-category': function (el) { openAddCategory(el.dataset.id); },
     variant: function (el) { openVariant(el.dataset.id); },
     record: function (el) {
       var f = findVariant(state, el.dataset.id);
@@ -1204,8 +1592,10 @@ dialog .sub + form { margin-top: 14px; }
 
   document.addEventListener('change', function (ev) {
     var t = ev.target, v = t.value;
-    if (/^stock-(category|color|size)$/.test(t.id)) { ui.stock[t.id.slice(6)] = v; renderStockList(); }
-    else if (t.id === 'summary-category') { ui.summary.category = v; renderSummaryList(); }
+    if (t.dataset.photo) { if (t.dataset.photo === 'new') pickDraftPhoto(t); else pickPhoto(t); }
+    else if (/^stock-(color|size)$/.test(t.id)) { ui.stock[t.id.slice(6)] = v; renderStockList(); }
+    else if (t.name === 'stock-category') { ui.stock.category = v; renderStockList(); }
+    else if (t.name === 'summary-category') { ui.summary.category = v; renderSummaryList(); }
     else if (t.name === 'rec-type') { ui.rec.type = v; rerenderRecord('input[name="rec-type"]:checked'); }
     else if (t.id === 'rec-branch') { ui.rec.branchId = v; clearErrors(t.form); renderRecBalance(); }
     else if (t.id === 'rec-product') { ui.rec.productId = v; rerenderRecord('#rec-product'); }
@@ -1243,11 +1633,27 @@ dialog .sub + form { margin-top: 14px; }
         reasonText: $('#edit-reasonText') ? $('#edit-reasonText').value : '', note: $('#edit-note').value });
       if (!res.ok) { showError(form, res); return; }
       closeDialog(); render(); toast('แก้ไขแล้ว ' + branchName(res.movement.branchId) + ' คงเหลือ ' + num(res.balance) + ' ชิ้น');
+    } else if (form.id === 'category-form') {
+      res = addCategory($('#nc-name').value);
+      if (!res.ok) { showError(form, res); return; }
+      var back = form.dataset.id;
+      closeDialog(); render();
+      if (back) { openProduct(back, 'เพิ่มหมวดหมู่แล้ว กด "ย้ายหมวดหมู่" เพื่อย้ายสินค้านี้'); $('#move-category').value = res.category; }
+      else toast('เพิ่มหมวดหมู่ ' + res.category + ' แล้ว');
+    } else if (form.id === 'move-form') {
+      res = moveProduct(form.dataset.id, $('#move-category').value);
+      if (!res.ok) { showError(form, res); return; }
+      closeDialog(); render(); toast('ย้าย ' + res.product.name + ' ไปหมวดหมู่ ' + res.product.category + ' แล้ว');
     } else if (form.id === 'product-form') {
+      if (draftPhoto && draftPhoto.busy) { showError(form, fail('photo', 'กำลังเตรียมรูป รอสักครู่แล้วกดอีกครั้ง')); return; }
       res = addProduct({ name: $('#np-name').value, category: $('#np-category').value, colors: $('#np-colors').value, sizes: $('#np-sizes').value });
       if (!res.ok) { showError(form, res); return; }
       ui.stock = { q: res.product.name, category: '', color: '', size: '' };
-      closeDialog(); render(); toast('เพิ่ม ' + res.product.name + ' แล้ว ' + num(res.product.variants.length) + ' แบบ');
+      var photo = draftPhoto && draftPhoto.photo, added = 'เพิ่ม ' + res.product.name + ' แล้ว ' + num(res.product.variants.length) + ' แบบ';
+      closeDialog(); render(); toast(added);
+      if (photo) storePhoto(res.product.id, photo).then(function (saved) {
+        if (saved.ok) renderLists(); else toast(added + ' แต่' + saved.error);
+      });
     } else if (form.id === 'option-form') {
       res = addOption(form.dataset.id, form.dataset.kind, $('#opt-value').value,
         $all('input[name="opt-pair"]:checked', form).map(function (x) { return x.value; }));
@@ -1282,6 +1688,7 @@ dialog .sub + form { margin-top: 14px; }
   ui.view = currentHashView();
   render();
   if (loadWarning) toast(loadWarning);
+  var photosReady = loadPhotos().then(function (ok) { renderLists(); return ok; });
 
   // ใช้ตรวจ AC จากคอนโซลหรือสคริปต์ทดสอบ ทุกฟังก์ชันผ่านกติกาเดียวกับหน้าจอ
   window.TLK = {
@@ -1291,6 +1698,16 @@ dialog .sub + form { margin-top: 14px; }
     editMovement: editMovement,
     addProduct: addProduct,
     addOption: addOption,
+    addCategory: addCategory,
+    moveProduct: moveProduct,
+    categories: function () { return categories(state); },
+    setPhoto: setPhoto,
+    removePhoto: removePhoto,
+    photoInfo: function (productId) {
+      var p = findProduct(state, productId), x = p && photoOf(p);
+      return x ? { width: x.width, height: x.height, bytes: x.bytes, type: x.type } : null;
+    },
+    photosReady: photosReady,
     parseQty: parseQty
   };
 })();
